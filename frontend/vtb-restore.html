@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>restore: — Каталог товаров · ВТБ Пай</title>
+<link rel="icon" type="image/png" sizes="32x32" href="https://s.vtb.ru/resources/favicons/favicon-32x32.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="https://s.vtb.ru/resources/favicons/favicon-16x16.png"/>
+<style>
+:root {
+  --blue:      #0054b3;
+  --blue-dark: #0a1628;
+  --blue-mid:  #1565c0;
+  --blue-lite: #e8f0fb;
+  --gray-bg:   #eef1f6;
+  --gray-card: #f5f7fa;
+  --gray-brd:  #e5e9f0;
+  --gray-txt:  #8a9ab5;
+  --text:      #111827;
+  --text-mid:  #374151;
+  --white:     #ffffff;
+  --nav-bg:    #162040;
+  --green:     #00c853;
+  --restore:   #111111;
+  --safe-b:    env(safe-area-inset-bottom, 0px);
+  --font:      -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Roboto', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--gray-bg); color: var(--text); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+/* ══ DESKTOP SHELL ══ */
+.d-wrap { display: none; min-height: 100vh; flex-direction: column; }
+
+/* ── HEADER ── */
+.dh {
+  background: var(--white); height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; border-bottom: 1px solid var(--gray-brd);
+  position: sticky; top: 0; z-index: 200; box-shadow: 0 1px 0 var(--gray-brd);
+}
+.dh-left { display: flex; align-items: center; }
+.dh-logo { display: flex; align-items: center; text-decoration: none; }
+.dh-logo img { height: 30px; width: auto; display: block; }
+.dh-logo-svg { display: none; align-items: center; gap: 8px; }
+.dh-logo-svg-bars { display: flex; flex-direction: column; gap: 3.5px; }
+.dh-logo-svg-bars span { display: block; background: var(--blue); border-radius: 2px; height: 3px; }
+.dh-logo-svg-bars span:nth-child(1){width:22px} .dh-logo-svg-bars span:nth-child(2){width:14px} .dh-logo-svg-bars span:nth-child(3){width:18px}
+.dh-logo-svg-text { font-size: 22px; font-weight: 900; color: var(--blue); letter-spacing: -.5px; }
+.dh-right { display: flex; align-items: center; gap: 8px; }
+.dh-icon-btn {
+  width: 40px; height: 40px; border-radius: 50%; border: none;
+  background: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  color: var(--text-mid); transition: background .15s;
+}
+.dh-icon-btn:hover { background: var(--gray-bg); }
+
+/* ── BODY GRID ── */
+.d-body { display: grid; grid-template-columns: 280px 1fr 324px; gap: 16px; max-width: 1320px; margin: 0 auto; padding: 20px 20px 48px; width: 100%; align-items: start; }
+
+/* ── LEFT SIDEBAR ── */
+.d-left { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 76px; }
+.sidebar-user { background: var(--white); border-radius: 18px; padding: 18px; display: flex; align-items: center; gap: 12px; cursor: pointer; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+.s-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--gray-bg); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.s-name { font-size: 16px; font-weight: 600; color: var(--text); line-height: 1.35; }
+.sidebar-nav { background: var(--white); border-radius: 18px; padding: 6px; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+.snav-a { display: flex; align-items: center; gap: 14px; padding: 14px 14px; border-radius: 12px; font-size: 15px; font-weight: 500; color: var(--text-mid); text-decoration: none; transition: all .15s ease; }
+.snav-a:hover { background: #f4f6fa; }
+.snav-a.active { background: #eef2f8; color: var(--text); font-weight: 600; }
+.snav-ico { flex-shrink: 0; color: var(--text-mid); opacity: .65; }
+.snav-a.active .snav-ico { opacity: 1; }
+.sidebar-new { display: flex; align-items: center; gap: 14px; padding: 16px 18px; font-size: 15px; font-weight: 500; color: var(--text-mid); background: var(--white); border-radius: 18px; border: none; width: 100%; text-align: left; cursor: pointer; transition: background .12s; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+.sidebar-new:hover { background: #ebedf0; }
+.s-star-ico { flex-shrink: 0; opacity: .5; }
+
+/* ── CENTER ── */
+.d-center { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+/* ── RIGHT PANEL ── */
+.d-right { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 80px; }
+.support-card { border-radius: 20px; overflow: hidden; position: relative; min-height: 460px; display: flex; flex-direction: column; background: #0a2a6e; }
+.support-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.support-video-fallback { position: absolute; inset: 0; background: linear-gradient(160deg, #0d2e7a 0%, #1155cc 45%, #0a5fd4 70%, #1a89e0 100%); }
+.support-inner { position: relative; z-index: 1; padding: 24px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+.support-title { font-size: 24px; font-weight: 800; color: var(--white); margin-bottom: 8px; line-height: 1.2; }
+.support-sub { font-size: 14px; color: rgba(255,255,255,.75); line-height: 1.45; margin-bottom: 16px; }
+.support-bubbles { display: flex; flex-direction: column; gap: 8px; }
+.sb { padding: 10px 14px; border-radius: 14px; font-size: 13px; line-height: 1.4; max-width: 80%; }
+.sb-in  { background: rgba(255,255,255,.18); color: var(--white); align-self: flex-start; border-bottom-left-radius: 4px; }
+.sb-out { background: rgba(255,255,255,.28); color: var(--white); align-self: flex-end; border-bottom-right-radius: 4px; }
+.sb-dots { background: rgba(255,255,255,.18); padding: 10px 16px; border-radius: 14px; border-bottom-left-radius: 4px; display: flex; gap: 4px; align-items: center; align-self: flex-start; }
+.sb-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.6); }
+.support-robot-wrap { flex: 1; display: flex; align-items: flex-end; justify-content: center; margin: 8px -20px 0; overflow: hidden; }
+.support-robot-wrap img { width: 100%; max-width: 280px; object-fit: contain; display: block; }
+.support-msg-btn { background: var(--white); border-radius: 14px; padding: 14px 18px; margin-top: 12px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; border: none; width: 100%; text-align: left; transition: opacity .15s; }
+.support-msg-btn:hover { opacity: .92; }
+.support-msg-txt { font-size: 15px; font-weight: 600; color: var(--text); }
+.support-msg-badge { background: #e53935; color: var(--white); font-size: 12px; font-weight: 700; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+/* ══ RESTORE SPECIFIC ══ */
+
+/* Breadcrumb */
+.breadcrumb {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--gray-txt); padding: 0 2px;
+}
+.breadcrumb a { color: var(--blue); text-decoration: none; font-weight: 500; }
+.breadcrumb a:hover { text-decoration: underline; }
+.breadcrumb-sep { color: var(--gray-brd); }
+.breadcrumb-cur { color: var(--text-mid); font-weight: 500; }
+
+/* Hero banner */
+.restore-hero {
+  border-radius: 22px; overflow: hidden; position: relative;
+  min-height: 200px; display: flex; align-items: center;
+  padding: 32px 36px; background: var(--restore);
+}
+.restore-hero-glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 85% 50%, rgba(255,255,255,.07) 0%, transparent 55%),
+              radial-gradient(ellipse at 10% 80%, rgba(0,84,179,.25) 0%, transparent 50%);
+}
+.restore-hero-grid {
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0px, rgba(255,255,255,.02) 1px, transparent 1px, transparent 40px),
+                    repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0px, rgba(255,255,255,.02) 1px, transparent 1px, transparent 40px);
+}
+.restore-hero-txt { position: relative; z-index: 2; flex: 1; max-width: 58%; }
+.restore-hero-logo {
+  display: flex; align-items: center; gap: 0; margin-bottom: 16px;
+}
+.restore-logo-mark {
+  font-size: 28px; font-weight: 900; color: var(--white); letter-spacing: -1px; line-height: 1;
+  font-family: 'SF Pro Display', -apple-system, sans-serif;
+}
+.restore-logo-colon { color: #ff4d4d; font-size: 28px; font-weight: 900; }
+.restore-hero-title { font-size: 22px; font-weight: 800; color: var(--white); line-height: 1.2; margin-bottom: 8px; letter-spacing: -.4px; }
+.restore-hero-title span { color: #7dd8ff; }
+.restore-hero-sub { font-size: 14px; color: rgba(255,255,255,.65); line-height: 1.5; margin-bottom: 20px; }
+.restore-hero-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.restore-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+  border-radius: 20px; padding: 5px 12px;
+  font-size: 12px; font-weight: 600; color: rgba(255,255,255,.85);
+}
+.restore-hero-img {
+  position: absolute; right: 0; bottom: 0; z-index: 2;
+  width: 280px; pointer-events: none;
+  display: flex; align-items: flex-end; justify-content: flex-end;
+}
+.restore-hero-img img {
+  width: 280px; height: auto; object-fit: contain;
+  filter: drop-shadow(0 16px 48px rgba(0,0,0,.5));
+}
+
+/* VTB Split banner в хедере страницы */
+.vtb-split-banner {
+  background: linear-gradient(135deg, var(--blue) 0%, #1976d2 60%, #29b6f6 100%);
+  border-radius: 16px; padding: 14px 18px;
+  display: flex; align-items: center; gap: 14px;
+}
+.vsb-icon { width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.vsb-txt { flex: 1; }
+.vsb-title { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 2px; }
+.vsb-desc { font-size: 12px; color: rgba(255,255,255,.75); }
+.vsb-val { font-size: 18px; font-weight: 900; color: var(--white); white-space: nowrap; letter-spacing: -.5px; }
+
+/* Product grid */
+.catalog-section { background: var(--white); border-radius: 22px; padding: 24px; }
+.catalog-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.catalog-title { font-size: 20px; font-weight: 800; color: var(--text); letter-spacing: -.3px; }
+.catalog-count { font-size: 13px; color: var(--gray-txt); background: var(--gray-card); border-radius: 20px; padding: 4px 12px; font-weight: 500; }
+
+.catalog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+/* Product card */
+.pcard {
+  border-radius: 18px; border: 1.5px solid var(--gray-brd); overflow: hidden;
+  cursor: pointer; transition: all .22s cubic-bezier(.4,0,.2,1);
+  background: var(--white); position: relative;
+  display: flex; flex-direction: column;
+}
+.pcard:hover { border-color: #90caf9; box-shadow: 0 8px 28px rgba(0,84,179,.12); transform: translateY(-2px); }
+.pcard.featured { grid-column: span 1; }
+
+/* Badges */
+.pcard-badges { position: absolute; top: 10px; left: 10px; z-index: 2; display: flex; flex-direction: column; gap: 5px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  border-radius: 8px; padding: 4px 9px; font-size: 10px; font-weight: 700;
+  letter-spacing: .2px; white-space: nowrap;
+}
+.badge-new { background: var(--restore); color: var(--white); }
+.badge-hit { background: #ff4d4d; color: var(--white); }
+.badge-split { background: var(--blue); color: var(--white); }
+.badge-sale { background: #ff8c00; color: var(--white); }
+.badge-promo { background: #7c3aed; color: var(--white); }
+
+/* Wishlist btn */
+.pcard-wish {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.9);
+  border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px); transition: all .15s;
+  box-shadow: 0 2px 8px rgba(0,0,0,.1);
+}
+.pcard-wish:hover { background: white; transform: scale(1.1); }
+.pcard-wish.wished svg { fill: #ff4d4d; stroke: #ff4d4d; }
+
+/* Image area */
+.pcard-img {
+  width: 100%; aspect-ratio: 1/1; background: var(--gray-card);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; padding: 20px;
+}
+.pcard-img img {
+  width: 100%; height: 100%; object-fit: contain;
+  transition: transform .3s cubic-bezier(.4,0,.2,1);
+}
+.pcard:hover .pcard-img img { transform: scale(1.04); }
+
+/* Card body */
+.pcard-body { padding: 14px 14px 16px; display: flex; flex-direction: column; flex: 1; }
+.pcard-brand { font-size: 11px; font-weight: 600; color: var(--gray-txt); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 3px; }
+.pcard-name { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.35; margin-bottom: 4px; }
+.pcard-spec { font-size: 12px; color: var(--gray-txt); margin-bottom: 10px; }
+.pcard-price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.pcard-price { font-size: 18px; font-weight: 900; color: var(--text); letter-spacing: -.5px; }
+.pcard-price-old { font-size: 13px; color: var(--gray-txt); text-decoration: line-through; }
+/* Split payment pill */
+.pcard-split {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--blue-lite); border-radius: 10px; padding: 7px 10px;
+  margin-bottom: 12px;
+}
+.pcard-split-ico { width: 18px; height: 18px; border-radius: 5px; background: var(--blue); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.pcard-split-txt { font-size: 12px; font-weight: 600; color: var(--blue); }
+.pcard-split-from { font-size: 11px; color: var(--gray-txt); margin-left: auto; }
+/* CTA row */
+.pcard-cta { display: flex; gap: 8px; margin-top: auto; }
+.pcard-btn-main {
+  flex: 1; background: var(--restore); color: var(--white);
+  border: none; border-radius: 12px; padding: 11px 8px;
+  font-size: 13px; font-weight: 700; cursor: pointer; transition: all .18s;
+  font-family: var(--font); text-align: center;
+}
+.pcard-btn-main:hover { background: #2a2a2a; }
+.pcard-btn-split {
+  flex-shrink: 0; background: var(--blue); color: var(--white);
+  border: none; border-radius: 12px; padding: 11px 12px;
+  font-size: 12px; font-weight: 700; cursor: pointer; transition: all .18s;
+  font-family: var(--font); white-space: nowrap;
+}
+.pcard-btn-split:hover { background: #003d8a; }
+
+/* Color swatches */
+.pcard-colors { display: flex; gap: 5px; margin-bottom: 10px; }
+.color-swatch {
+  width: 16px; height: 16px; border-radius: 50%; cursor: pointer;
+  border: 2px solid transparent; transition: border-color .15s;
+}
+.color-swatch:hover, .color-swatch.active { border-color: var(--text); }
+
+/* Rating */
+.pcard-rating { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
+.stars { color: #f59e0b; font-size: 12px; letter-spacing: -1px; }
+.rating-val { font-size: 12px; font-weight: 600; color: var(--text); }
+.rating-cnt { font-size: 11px; color: var(--gray-txt); }
+
+/* Featured card (iPhone) — full-width hero */
+.pcard-hero {
+  border-radius: 22px; border: 1.5px solid var(--gray-brd); overflow: hidden;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 70%, #1a5276 100%);
+  position: relative; cursor: pointer;
+  transition: box-shadow .22s;
+  display: grid; grid-template-columns: 1fr 1fr; min-height: 260px;
+}
+.pcard-hero:hover { box-shadow: 0 12px 40px rgba(0,84,179,.2); }
+.pcard-hero-left { padding: 28px 24px 28px 28px; display: flex; flex-direction: column; justify-content: space-between; position: relative; z-index: 2; }
+.pcard-hero-eyebrow { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.55); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 8px; }
+.pcard-hero-name { font-size: 26px; font-weight: 900; color: var(--white); letter-spacing: -.6px; line-height: 1.1; margin-bottom: 6px; }
+.pcard-hero-spec { font-size: 13px; color: rgba(255,255,255,.55); margin-bottom: 20px; }
+.pcard-hero-price { font-size: 28px; font-weight: 900; color: var(--white); letter-spacing: -1px; line-height: 1; margin-bottom: 4px; }
+.pcard-hero-split-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+  border-radius: 20px; padding: 5px 12px; margin-bottom: 20px;
+  font-size: 12px; font-weight: 600; color: rgba(255,255,255,.9);
+}
+.pcard-hero-btns { display: flex; gap: 8px; }
+.pcard-hero-btn-main {
+  flex: 1; background: var(--white); color: var(--restore);
+  border: none; border-radius: 12px; padding: 12px;
+  font-size: 14px; font-weight: 800; cursor: pointer;
+  font-family: var(--font); transition: all .18s;
+}
+.pcard-hero-btn-main:hover { background: #f0f0f0; }
+.pcard-hero-btn-split {
+  flex-shrink: 0; background: var(--blue); color: var(--white);
+  border: none; border-radius: 12px; padding: 12px 16px;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  font-family: var(--font); transition: all .18s; white-space: nowrap;
+}
+.pcard-hero-btn-split:hover { background: #003d8a; }
+.pcard-hero-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.pcard-hero-right {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.pcard-hero-right::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(100,181,246,.2) 0%, transparent 65%);
+}
+.pcard-hero-right img {
+  width: 75%; height: auto; object-fit: contain; position: relative; z-index: 1;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,.4));
+  transition: transform .4s cubic-bezier(.4,0,.2,1);
+}
+.pcard-hero:hover .pcard-hero-right img { transform: scale(1.04) translateY(-4px); }
+
+/* Colors strip */
+.pcard-hero-colors { display: flex; gap: 6px; margin-bottom: 12px; }
+.hero-swatch {
+  width: 18px; height: 18px; border-radius: 50%; cursor: pointer;
+  border: 2px solid rgba(255,255,255,.2); transition: border-color .15s;
+}
+.hero-swatch.active { border-color: rgba(255,255,255,.8); }
+
+/* Section divider */
+.section-label { font-size: 13px; font-weight: 600; color: var(--gray-txt); text-transform: uppercase; letter-spacing: .6px; padding: 4px 0 0; }
+
+/* Load more */
+.load-more-btn {
+  width: 100%; background: var(--gray-card); border: 1.5px solid var(--gray-brd);
+  border-radius: 14px; padding: 16px; font-size: 15px; font-weight: 600;
+  color: var(--blue); cursor: pointer; transition: all .18s; font-family: var(--font);
+}
+.load-more-btn:hover { background: var(--blue-lite); border-color: var(--blue); }
+
+/* Promotional banner */
+.promo-banner {
+  border-radius: 18px; overflow: hidden; position: relative;
+  background: linear-gradient(135deg, #111 0%, #1a1a1a 50%, #222 100%);
+  padding: 22px 24px; display: flex; align-items: center; gap: 16px;
+}
+.promo-banner::before { content: ''; position: absolute; top:-30px; right:-30px; width:150px; height:150px; border-radius:50%; background:rgba(255,255,255,.04); }
+.promo-txt { flex: 1; position: relative; z-index: 1; }
+.promo-title { font-size: 18px; font-weight: 800; color: var(--white); margin-bottom: 4px; line-height: 1.2; }
+.promo-title span { color: #7dd8ff; }
+.promo-desc { font-size: 13px; color: rgba(255,255,255,.65); line-height: 1.4; }
+.promo-cta {
+  flex-shrink: 0; background: var(--white); color: var(--restore);
+  font-size: 13px; font-weight: 800; padding: 12px 22px;
+  border-radius: 60px; border: none; cursor: pointer;
+  transition: all .2s; position: relative; z-index: 1;
+  font-family: var(--font);
+}
+.promo-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+
+/* ══ MOBILE ══ */
+.m-wrap { display: flex; flex-direction: column; min-height: 100svh; }
+.mob-topbar { background: var(--blue-dark); padding: 12px 20px 10px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 200; }
+.mob-title { font-size: 17px; font-weight: 600; color: var(--white); }
+.mob-logo-link { display: flex; align-items: center; text-decoration: none; }
+.mob-logo-link img { height: 26px; width: auto; }
+.mob-logo-fallback { display: none; align-items: center; gap: 6px; }
+.mob-logo-bars { display: flex; flex-direction: column; gap: 3px; }
+.mob-logo-bars span { display: block; background: var(--blue); border-radius: 2px; height: 3px; }
+.mob-logo-bars span:nth-child(1){width:20px} .mob-logo-bars span:nth-child(2){width:14px} .mob-logo-bars span:nth-child(3){width:17px}
+.mob-logo-text { font-size: 20px; font-weight: 900; color: var(--blue); letter-spacing: -.5px; }
+.mob-cart-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--gray-card); border: 1px solid var(--gray-brd); cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative; }
+.mob-cart-badge { position: absolute; top: -2px; right: -2px; width: 16px; height: 16px; background: #e53935; border-radius: 50%; font-size: 9px; font-weight: 700; color: white; display: flex; align-items: center; justify-content: center; border: 2px solid white; }
+.mob-btns { display: flex; gap: 8px; }
+.mob-btn { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.12); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+.mob-content { flex: 1; overflow-y: auto; padding-bottom: calc(72px + var(--safe-b)); }
+
+/* Mobile hero */
+.mob-restore-hero {
+  background: var(--restore); padding: 20px 16px 24px; position: relative; overflow: hidden;
+}
+.mob-restore-hero-glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 80% 30%, rgba(0,84,179,.3) 0%, transparent 60%); }
+.mob-restore-logo { font-size: 22px; font-weight: 900; color: white; letter-spacing: -1px; margin-bottom: 12px; position: relative; z-index: 1; }
+.mob-restore-logo span { color: #ff4d4d; }
+.mob-hero-product { display: flex; gap: 14px; align-items: center; position: relative; z-index: 1; }
+.mob-hero-img { width: 90px; height: 90px; background: rgba(255,255,255,.06); border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 8px; }
+.mob-hero-img img { width: 100%; height: 100%; object-fit: contain; }
+.mob-hero-txt { flex: 1; }
+.mob-hero-name { font-size: 16px; font-weight: 800; color: white; line-height: 1.2; margin-bottom: 2px; }
+.mob-hero-spec { font-size: 11px; color: rgba(255,255,255,.5); margin-bottom: 8px; }
+.mob-hero-price { font-size: 20px; font-weight: 900; color: white; letter-spacing: -.5px; }
+.mob-hero-split { font-size: 11px; color: rgba(255,255,255,.55); margin-top: 2px; }
+
+/* Mobile product list */
+.mob-sheet { background: white; border-radius: 24px 24px 0 0; margin-top: -14px; position: relative; z-index: 2; padding: 12px 0 0; }
+.mob-handle { width: 36px; height: 4px; background: var(--gray-brd); border-radius: 2px; margin: 0 auto 14px; }
+
+.mob-catalog { padding: 0 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* Mobile product card */
+.mob-pcard {
+  border-radius: 14px; border: 1.5px solid var(--gray-brd); overflow: hidden;
+  cursor: pointer; background: var(--white); transition: all .18s;
+  display: flex; flex-direction: column;
+}
+.mob-pcard:hover { border-color: #90caf9; }
+.mob-pcard-img { width: 100%; aspect-ratio: 1/1; background: var(--gray-card); display: flex; align-items: center; justify-content: center; padding: 14px; position: relative; }
+.mob-pcard-img img { width: 100%; height: 100%; object-fit: contain; }
+.mob-pcard-badges { position: absolute; top: 7px; left: 7px; display: flex; flex-direction: column; gap: 3px; }
+.mob-pcard-body { padding: 10px 10px 12px; display: flex; flex-direction: column; flex: 1; }
+.mob-pcard-name { font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.3; margin-bottom: 2px; }
+.mob-pcard-spec { font-size: 11px; color: var(--gray-txt); margin-bottom: 6px; }
+.mob-pcard-price { font-size: 15px; font-weight: 900; color: var(--text); margin-bottom: 4px; letter-spacing: -.3px; }
+.mob-pcard-split { font-size: 10px; color: var(--blue); font-weight: 600; background: var(--blue-lite); border-radius: 6px; padding: 3px 7px; display: inline-flex; margin-bottom: 8px; }
+.mob-pcard-btn { width: 100%; background: var(--restore); color: white; border: none; border-radius: 8px; padding: 9px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: var(--font); margin-top: auto; }
+
+/* Mobile bottom bar — split banner */
+.mob-split-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 300;
+  background: var(--blue); padding: 12px 16px calc(12px + var(--safe-b));
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.mob-split-bar-txt { flex: 1; }
+.mob-split-bar-title { font-size: 13px; font-weight: 700; color: white; }
+.mob-split-bar-desc { font-size: 11px; color: rgba(255,255,255,.75); margin-top: 1px; }
+.mob-split-bar-btn { background: white; color: var(--blue); border: none; border-radius: 22px; padding: 10px 20px; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap; font-family: var(--font); }
+
+/* Responsive */
+@media (min-width: 768px) { .m-wrap { display: none; } .d-wrap { display: flex; } }
+@media (max-width: 767px)  { .d-wrap { display: none; } .m-wrap { display: flex; } }
+@media (max-width: 1100px) { .d-body { grid-template-columns: 250px 1fr 300px; } }
+@media (max-width: 960px)  { .d-body { grid-template-columns: 240px 1fr; } .d-right { display: none; } }
+@media (max-width: 1200px) { .catalog-grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* Fade-up animation */
+@keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+.fu { animation: fadeUp .38s ease both; }
+.fu:nth-child(1){animation-delay:.05s} .fu:nth-child(2){animation-delay:.10s}
+.fu:nth-child(3){animation-delay:.15s} .fu:nth-child(4){animation-delay:.20s}
+.fu:nth-child(5){animation-delay:.25s} .fu:nth-child(6){animation-delay:.30s}
+.fu:nth-child(7){animation-delay:.35s} .fu:nth-child(8){animation-delay:.40s}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════
+     DESKTOP
+═══════════════════════════ -->
+<div class="d-wrap">
+
+  <header class="dh">
+    <div class="dh-left">
+      <a href="#" class="dh-logo">
+        <img src="https://h.vtb.ru/projects/vtbfl/files/MainLogo/MainLogoVTB.png" alt="ВТБ"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <span class="dh-logo-svg">
+          <span class="dh-logo-svg-bars"><span></span><span></span><span></span></span>
+          <span class="dh-logo-svg-text">ВТБ</span>
+        </span>
+      </a>
+    </div>
+    <div class="dh-right">
+      <button class="dh-icon-btn" title="Поиск">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="dh-icon-btn" title="Корзина">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="d-body">
+
+    <!-- ── LEFT SIDEBAR ── -->
+    <aside class="d-left">
+      <div class="sidebar-user">
+        <div class="s-avatar">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8a9ab5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/>
+          </svg>
+        </div>
+        <div class="s-name" onclick="window.location.href='vtb-main-active.html'">Клиент<br>С_паем</div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="vtb-main-active.html" class="snav-a">
+          <span class="snav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg></span>
+          Главная
+        </a>
+        <a href="#" class="snav-a">
+          <span class="snav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16l-4-4 4-4"/><path d="M17 8l4 4-4 4"/><line x1="3" y1="12" x2="21" y2="12"/></svg></span>
+          Платежи
+        </a>
+        <a href="#" class="snav-a">
+          <span class="snav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+          История
+        </a>
+        <a href="#" class="snav-a">
+          <span class="snav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+          Справки
+        </a>
+        <a href="#" class="snav-a active">
+          <span class="snav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></span>
+          Продукты
+        </a>
+      </nav>
+      <button class="sidebar-new">
+        <span class="s-star-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a9ab5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.8 5.5H19l-4.6 3.3 1.8 5.5L12 13l-4.2 3.3 1.8-5.5L5 7.5h5.2L12 2z"/></svg></span>
+        Открыть новый продукт
+      </button>
+    </aside>
+
+    <!-- ── CENTER ── -->
+    <main class="d-center">
+
+      <!-- ── restore: HERO ── -->
+      <div class="restore-hero fu">
+        <div class="restore-hero-glow"></div>
+        <div class="restore-hero-grid"></div>
+        <div class="restore-hero-txt">
+          <div class="restore-hero-logo">
+            <span class="restore-logo-mark">restore<span class="restore-logo-colon">:</span></span>
+          </div>
+          <div class="restore-hero-title">Техника Apple & гаджеты<br><span>в рассрочку через ВТБ Пай</span></div>
+          <div class="restore-hero-sub">Официальный магазин Apple Premium Reseller. Гарантия 1 год, быстрая доставка, оригинальные аксессуары.</div>
+          <div class="restore-hero-chips">
+            <div class="restore-chip">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Apple Premium Reseller
+            </div>
+            <div class="restore-chip">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Гарантия 1 год
+            </div>
+            <div class="restore-chip">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h5l3 5v3h-8V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              Доставка завтра
+            </div>
+          </div>
+        </div>
+        <div class="restore-hero-img">
+          <img src="/vtb/images/iphone.png" alt="iPhone 17 Pro" onerror="this.style.opacity='0'">
+        </div>
+      </div>
+
+      <!-- VTB Split banner -->
+      <div class="vtb-split-banner fu">
+        <div class="vsb-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>
+        </div>
+        <div class="vsb-txt">
+          <div class="vsb-title">ВТБ Пай — оплата частями без переплат</div>
+          <div class="vsb-desc">Сегодня 0 ₽ · Первые 2 платежа по ставке 0% · Любая карта российского банка</div>
+        </div>
+        <div class="vsb-val">от 0 ₽<br><span style="font-size:11px;font-weight:500;opacity:.75">в месяц</span></div>
+      </div>
+
+      <!-- ── CATALOG ── -->
+      <div class="catalog-section fu">
+        <div class="catalog-header">
+          <div class="catalog-title">Каталог restore:</div>
+          <div class="catalog-count">48 товаров</div>
+        </div>
+
+        <!-- iPhone 17 Pro — hero card, always first -->
+        <div style="margin-bottom: 14px;">
+          <div class="section-label" style="margin-bottom:10px">🔥 Новинки 2025</div>
+          <div class="pcard-hero">
+            <div class="pcard-hero-left">
+              <div>
+                <div class="pcard-hero-eyebrow">Новинка 2025 · restore:</div>
+                <div class="pcard-hero-badges">
+                  <span class="badge badge-new">NEW</span>
+                  <span class="badge badge-hit">ХИТ</span>
+                  <span class="badge badge-split">ВТБ Пай</span>
+                </div>
+                <div class="pcard-hero-name">iPhone 17 Pro</div>
+                <div class="pcard-hero-spec">256 ГБ · 6 цветов</div>
+                <div class="pcard-hero-colors">
+                  <div class="hero-swatch active" style="background:#f0f0ed" title="Белый титан"></div>
+                  <div class="hero-swatch" style="background:#3d3731" title="Чёрный титан"></div>
+                  <div class="hero-swatch" style="background:#4a6741" title="Зелёный"></div>
+                  <div class="hero-swatch" style="background:#8e7b6e" title="Натуральный титан"></div>
+                  <div class="hero-swatch" style="background:#a3b5c0" title="Пустынный титан"></div>
+                </div>
+              </div>
+              <div>
+                <div class="pcard-hero-price">119 990 ₽</div>
+                <div class="pcard-hero-split-pill">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                  Пай от 29 998 ₽ × 4 · сегодня 0 ₽
+                </div>
+                <div class="pcard-hero-btns">
+                  <button class="pcard-hero-btn-main" onclick="location.href='#'">В корзину</button>
+                  <button class="pcard-hero-btn-split" onclick="location.href='vtb-split-auth.html'">Пай</button>
+                </div>
+              </div>
+            </div>
+            <div class="pcard-hero-right">
+              <img src="/vtb/images/iphone.png" alt="iPhone 17 Pro" onerror="this.style.opacity='0.3'">
+            </div>
+          </div>
+        </div>
+
+        <!-- Rest of catalog grid -->
+        <div class="section-label" style="margin-bottom:12px">Все товары</div>
+        <div class="catalog-grid">
+
+          <!-- iPhone 17 -->
+          <div class="pcard">
+            <div class="pcard-badges">
+              <span class="badge badge-new">NEW</span>
+            </div>
+            <button class="pcard-wish" onclick="toggleWish(this)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <div class="pcard-img">
+              <img src="/vtb/images/iphone-air.png" alt="iPhone 17" onerror="this.style.opacity='0.2'">
+            </div>
+            <div class="pcard-body">
+              <div class="pcard-brand">Apple</div>
+              <div class="pcard-name">iPhone Air</div>
+              <div class="pcard-spec">256 ГБ · 4 цвета</div>
+              <div class="pcard-colors">
+                <div class="color-swatch active" style="background:#f2f0eb"></div>
+                <div class="color-swatch" style="background:#1c1c1e"></div>
+                <div class="color-swatch" style="background:#007aff"></div>
+                <div class="color-swatch" style="background:#ff6b6b"></div>
+              </div>
+              <div class="pcard-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-val">4.9</span>
+                <span class="rating-cnt">(213)</span>
+              </div>
+              <div class="pcard-price-row">
+                <span class="pcard-price">89 990 ₽</span>
+              </div>
+              <div class="pcard-split">
+                <div class="pcard-split-ico"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+                <span class="pcard-split-txt">от 22 498 ₽/мес</span>
+                <span class="pcard-split-from">Пай 0%</span>
+              </div>
+              <div class="pcard-cta">
+                <button class="pcard-btn-main">В корзину</button>
+                <button class="pcard-btn-split" onclick="location.href='vtb-split-auth.html'">Пай</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- MacBook Air M4 -->
+          <div class="pcard">
+            <div class="pcard-badges">
+              <span class="badge badge-new">NEW</span>
+              <span class="badge badge-split">Пай 0%</span>
+            </div>
+            <button class="pcard-wish" onclick="toggleWish(this)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <div class="pcard-img">
+              <img src="/vtb/images/macbook.png" alt="MacBook Air M4" onerror="this.style.opacity='0.2'">
+            </div>
+            <div class="pcard-body">
+              <div class="pcard-brand">Apple</div>
+              <div class="pcard-name">MacBook Air M4</div>
+              <div class="pcard-spec">13", 16 ГБ, 256 ГБ SSD</div>
+              <div class="pcard-colors">
+                <div class="color-swatch active" style="background:#e8e4de"></div>
+                <div class="color-swatch" style="background:#1c1c1e"></div>
+                <div class="color-swatch" style="background:#adb5c0"></div>
+                <div class="color-swatch" style="background:#cdddd4"></div>
+              </div>
+              <div class="pcard-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-val">4.8</span>
+                <span class="rating-cnt">(89)</span>
+              </div>
+              <div class="pcard-price-row">
+                <span class="pcard-price">129 990 ₽</span>
+              </div>
+              <div class="pcard-split">
+                <div class="pcard-split-ico"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+                <span class="pcard-split-txt">от 32 498 ₽/мес</span>
+                <span class="pcard-split-from">Пай 0%</span>
+              </div>
+              <div class="pcard-cta">
+                <button class="pcard-btn-main">В корзину</button>
+                <button class="pcard-btn-split" onclick="location.href='vtb-split-auth.html'">Пай</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- iPad Pro M4 -->
+          <div class="pcard">
+            <div class="pcard-badges">
+              <span class="badge badge-hit">ХИТ</span>
+            </div>
+            <button class="pcard-wish" onclick="toggleWish(this)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <div class="pcard-img">
+              <img src="/vtb/images/ipad.png" alt="iPad Pro M4" onerror="this.style.opacity='0.2'">
+            </div>
+            <div class="pcard-body">
+              <div class="pcard-brand">Apple</div>
+              <div class="pcard-name">iPad Pro M4</div>
+              <div class="pcard-spec">11", 256 ГБ, Wi-Fi</div>
+              <div class="pcard-colors">
+                <div class="color-swatch active" style="background:#e8e4de"></div>
+                <div class="color-swatch" style="background:#1c1c1e"></div>
+              </div>
+              <div class="pcard-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-val">4.9</span>
+                <span class="rating-cnt">(156)</span>
+              </div>
+              <div class="pcard-price-row">
+                <span class="pcard-price">109 990 ₽</span>
+              </div>
+              <div class="pcard-split">
+                <div class="pcard-split-ico"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+                <span class="pcard-split-txt">от 27 498 ₽/мес</span>
+                <span class="pcard-split-from">Пай 0%</span>
+              </div>
+              <div class="pcard-cta">
+                <button class="pcard-btn-main">В корзину</button>
+                <button class="pcard-btn-split" onclick="location.href='vtb-split-auth.html'">Пай</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- AirPods Pro 3 -->
+          <div class="pcard">
+            <div class="pcard-badges">
+              <span class="badge badge-new">NEW</span>
+            </div>
+            <button class="pcard-wish" onclick="toggleWish(this)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <div class="pcard-img">
+              <img src="/vtb/images/airpods.png" alt="AirPods Pro 3" onerror="this.style.opacity='0.2'">
+            </div>
+            <div class="pcard-body">
+              <div class="pcard-brand">Apple</div>
+              <div class="pcard-name">AirPods Pro 3</div>
+              <div class="pcard-spec">с чехлом MagSafe USB-C</div>
+              <div class="pcard-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-val">4.8</span>
+                <span class="rating-cnt">(342)</span>
+              </div>
+              <div class="pcard-price-row">
+                <span class="pcard-price">24 990 ₽</span>
+              </div>
+              <div class="pcard-split">
+                <div class="pcard-split-ico"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+                <span class="pcard-split-txt">от 6 248 ₽/мес</span>
+                <span class="pcard-split-from">Пай 0%</span>
+              </div>
+              <div class="pcard-cta">
+                <button class="pcard-btn-main">В корзину</button>
+                <button class="pcard-btn-split" onclick="location.href='vtb-split-auth.html'">Пай</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Apple Watch Ultra 3 -->
+          <div class="pcard">
+            <div class="pcard-badges">
+              <span class="badge badge-new">NEW</span>
+              <span class="badge badge-hit">ХИТ</span>
+            </div>
+            <button class="pcard-wish" onclick="toggleWish(this)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <div class="pcard-img">
+              <img src="/vtb/images/applewatch.png" alt="Apple Watch Ultra 3" onerror="this.style.opacity='0.2'">
+            </div>
+            <div class="pcard-body">
+              <div class="pcard-brand">Apple</div>
+              <div class="pcard-name">Apple Watch Ultra 3</div>
+              <div class="pcard-spec">49 мм · Titanium</div>
+              <div class="pcard-colors">
+                <div class="color-swatch active" style="background:#c0c0c0"></div>
+                <div class="color-swatch" style="background:#1c1c1e"></div>
+                <div class="color-swatch" style="background:#f59e0b"></div>
+              </div>
+              <div class="pcard-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-val">4.7</span>
+                <span class="rating-cnt">(98)</span>
+              </div>
+              <div class="pcard-price-row">
+                <span class="pcard-price">89 990 ₽</span>
+              </div>
+              <div class="pcard-split">
+                <div class="pcard-split-ico"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+                <span class="pcard-split-txt">от 22 498 ₽/мес</span>
+                <span class="pcard-split-from">Пай 0%</span>
+              </div>
+              <div class="pcard-cta">
+                <button class="pcard-btn-main">В корзину</button>
+                <button class="pcard-btn-split" onclick="location.href='vtb-split-auth.html'">Пай</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- MacBook Pro 14 M4 -->
+          <div class="pcard">
+            <div class="pcard-badges">
+              <span class="badge badge-new">NEW</span>
+            </div>
+            <button class="pcard-wish" onclick="toggleWish(this)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <div class="pcard-img">
+              <img src="/vtb/images/macbook-pro.png" alt="MacBook Pro 14 M4" onerror="this.style.opacity='0.2'">
+            </div>
+            <div class="pcard-body">
+              <div class="pcard-brand">Apple</div>
+              <div class="pcard-name">MacBook Pro 14" M4</div>
+              <div class="pcard-spec">24 ГБ, 512 ГБ SSD</div>
+              <div class="pcard-colors">
+                <div class="color-swatch active" style="background:#1c1c1e"></div>
+                <div class="color-swatch" style="background:#c0c0c0"></div>
+              </div>
+              <div class="pcard-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-val">5.0</span>
+                <span class="rating-cnt">(47)</span>
+              </div>
+              <div class="pcard-price-row">
+                <span class="pcard-price">199 990 ₽</span>
+              </div>
+              <div class="pcard-split">
+                <div class="pcard-split-ico"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+                <span class="pcard-split-txt">от 49 998 ₽/мес</span>
+                <span class="pcard-split-from">Пай 0%</span>
+              </div>
+              <div class="pcard-cta">
+                <button class="pcard-btn-main">В корзину</button>
+                <button class="pcard-btn-split" onclick="location.href='vtb-split-auth.html'">Пай</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- iPhone 16 (sale) -->
+          <div class="pcard">
+            <div class="pcard-badges">
+              <span class="badge badge-sale">−15%</span>
+            </div>
+            <button class="pcard-wish" onclick="toggleWish(this)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <div class="pcard-img">
+              <img src="/vtb/images/iphone-16.png" alt="iPhone 16" onerror="this.style.opacity='0.2'">
+            </div>
+            <div class="pcard-body">
+              <div class="pcard-brand">Apple</div>
+              <div class="pcard-name">iPhone 16</div>
+              <div class="pcard-spec">128 ГБ · 5 цветов</div>
+              <div class="pcard-colors">
+                <div class="color-swatch active" style="background:#f2ede3"></div>
+                <div class="color-swatch" style="background:#1c1c1e"></div>
+                <div class="color-swatch" style="background:#3a7bd5"></div>
+                <div class="color-swatch" style="background:#c26f3d"></div>
+              </div>
+              <div class="pcard-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-val">4.8</span>
+                <span class="rating-cnt">(511)</span>
+              </div>
+              <div class="pcard-price-row">
+                <span class="pcard-price">69 990 ₽</span>
+                <span class="pcard-price-old">82 490 ₽</span>
+              </div>
+              <div class="pcard-split">
+                <div class="pcard-split-ico"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+                <span class="pcard-split-txt">от 17 498 ₽/мес</span>
+                <span class="pcard-split-from">Пай 0%</span>
+              </div>
+              <div class="pcard-cta">
+                <button class="pcard-btn-main">В корзину</button>
+                <button class="pcard-btn-split" onclick="location.href='vtb-split-auth.html'">Пай</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Apple Vision Pro -->
+          <div class="pcard">
+            <div class="pcard-badges">
+              <span class="badge badge-promo">Эксклюзив</span>
+            </div>
+            <button class="pcard-wish" onclick="toggleWish(this)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <div class="pcard-img" style="background:linear-gradient(135deg,#f0f0f0,#e8e8e8)">
+              <img src="/vtb/images/visionpro.png" alt="Apple Vision Pro" onerror="this.style.opacity='0.2'">
+            </div>
+            <div class="pcard-body">
+              <div class="pcard-brand">Apple</div>
+              <div class="pcard-name">Apple Vision Pro</div>
+              <div class="pcard-spec">256 ГБ · Пространственные вычисления</div>
+              <div class="pcard-rating">
+                <span class="stars">★★★★☆</span>
+                <span class="rating-val">4.6</span>
+                <span class="rating-cnt">(23)</span>
+              </div>
+              <div class="pcard-price-row">
+                <span class="pcard-price">299 990 ₽</span>
+              </div>
+              <div class="pcard-split">
+                <div class="pcard-split-ico"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+                <span class="pcard-split-txt">от 74 998 ₽/мес</span>
+                <span class="pcard-split-from">Пай 0%</span>
+              </div>
+              <div class="pcard-cta">
+                <button class="pcard-btn-main">В корзину</button>
+                <button class="pcard-btn-split" onclick="location.href='vtb-split-auth.html'">Пай</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- iPad mini -->
+          <div class="pcard">
+            <div class="pcard-badges">
+              <span class="badge badge-hit">ХИТ</span>
+            </div>
+            <button class="pcard-wish" onclick="toggleWish(this)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <div class="pcard-img">
+              <img src="/vtb/images/mini-7.png" alt="iPad mini 7" onerror="this.style.opacity='0.2'">
+            </div>
+            <div class="pcard-body">
+              <div class="pcard-brand">Apple</div>
+              <div class="pcard-name">iPad mini 7</div>
+              <div class="pcard-spec">8.3", 128 ГБ, Wi-Fi</div>
+              <div class="pcard-colors">
+                <div class="color-swatch active" style="background:#b5c9d9"></div>
+                <div class="color-swatch" style="background:#f6c8c8"></div>
+                <div class="color-swatch" style="background:#d2e2cf"></div>
+                <div class="color-swatch" style="background:#f2ede3"></div>
+              </div>
+              <div class="pcard-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-val">4.9</span>
+                <span class="rating-cnt">(278)</span>
+              </div>
+              <div class="pcard-price-row">
+                <span class="pcard-price">54 990 ₽</span>
+              </div>
+              <div class="pcard-split">
+                <div class="pcard-split-ico"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+                <span class="pcard-split-txt">от 13 748 ₽/мес</span>
+                <span class="pcard-split-from">Пай 0%</span>
+              </div>
+              <div class="pcard-cta">
+                <button class="pcard-btn-main">В корзину</button>
+                <button class="pcard-btn-split" onclick="location.href='vtb-split-auth.html'">Пай</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Load more -->
+        <div style="margin-top: 20px;">
+          <button class="load-more-btn">Показать ещё товары (39 осталось)</button>
+        </div>
+
+      </div>
+
+      <!-- Promo banner -->
+      <div class="promo-banner fu">
+        <div class="promo-txt">
+          <div class="promo-title">Кешбэк <span>5%</span> мультибонусами</div>
+          <div class="promo-desc">При оплате ВТБ Пайом — 5% от суммы покупки начисляется мгновенно. 1 бонус = 1 ₽</div>
+        </div>
+        <button class="promo-cta">Оформить Пай</button>
+      </div>
+
+    </main>
+
+    <!-- ── RIGHT PANEL ── -->
+    <aside class="d-right">
+      <div class="support-card fu">
+        <video class="support-video" src="https://s.vtb.ru/mf/mf_1488_aside/0.1.2/static/media/mass3.361326d7.mp4" autoplay loop muted playsinline></video>
+        <div class="support-video-fallback"></div>
+        <div class="support-inner">
+          <div class="support-title">Поддержка 24/7</div>
+          <div class="support-sub">Помощник ВТБ мгновенно ответит на ваши вопросы.</div>
+          <div class="support-bubbles">
+            <div class="sb sb-in">Привет! Чем могу помочь?</div>
+            <div class="sb sb-out">Как оплатить частями?</div>
+            <div class="sb-dots"><div class="sb-dot"></div><div class="sb-dot" style="opacity:.45"></div><div class="sb-dot" style="opacity:.25"></div></div>
+          </div>
+          <div class="support-robot-wrap">
+            <img src="https://s.vtb.ru/mf/mf_1488_aside/0.1.2/static/media/robot.cfd430f8.png" alt="Помощник ВТБ" onerror="this.style.display='none'">
+          </div>
+          <button class="support-msg-btn">
+            <span class="support-msg-txt">Новое сообщение</span>
+            <span class="support-msg-badge">6</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+
+<!-- ═══ MOBILE ═══ -->
+<div class="m-wrap">
+
+  <div class="mob-content" id="mob-scroll">
+
+    <!-- Mobile restore hero -->
+    <div class="mob-restore-hero">
+      <div class="mob-restore-hero-glow"></div>
+      <div class="mob-restore-logo">restore<span>:</span></div>
+      <div class="mob-hero-product">
+        <div class="mob-hero-img">
+          <img src="/vtb/images/iphone.png" alt="iPhone 17 Pro" onerror="this.style.opacity='0.2'">
+        </div>
+        <div class="mob-hero-txt">
+          <div class="mob-hero-name">iPhone 17 Pro</div>
+          <div class="mob-hero-spec">256 ГБ · Белый титан</div>
+          <div class="mob-hero-price">119 990 ₽</div>
+          <div class="mob-hero-split">Пай от 29 998 ₽ · сегодня 0 ₽</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile sheet -->
+    <div class="mob-sheet">
+      <div class="mob-handle"></div>
+
+      <div style="padding: 0 12px 12px; display:flex; align-items:center; justify-content:space-between;">
+        <span style="font-size:16px;font-weight:800;color:var(--text)">Каталог</span>
+        <span style="font-size:12px;color:var(--gray-txt);background:var(--gray-card);border-radius:20px;padding:3px 10px">48 товаров</span>
+      </div>
+
+      <div class="mob-catalog">
+
+        <!-- iPhone 17 Pro — featured -->
+        <div class="mob-pcard" style="grid-column: span 2; display:grid; grid-template-columns:1fr 1fr; border-radius:18px; background:linear-gradient(135deg,#1a1a2e,#0f3460);">
+          <div style="padding:16px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="font-size:10px;color:rgba(255,255,255,.5);font-weight:600;margin-bottom:4px;text-transform:uppercase">Новинка</div>
+              <div class="mob-pcard-badges" style="position:static;display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px">
+                <span class="badge badge-new" style="font-size:9px">NEW</span>
+                <span class="badge badge-hit" style="font-size:9px">ХИТ</span>
+              </div>
+              <div style="font-size:15px;font-weight:900;color:white;line-height:1.2;margin-bottom:2px">iPhone 17 Pro</div>
+              <div style="font-size:11px;color:rgba(255,255,255,.5);margin-bottom:8px">256 ГБ</div>
+              <div style="font-size:17px;font-weight:900;color:white;letter-spacing:-.5px">119 990 ₽</div>
+              <div style="font-size:10px;color:rgba(255,255,255,.55);margin-top:2px;margin-bottom:10px">Пай 29 998 ₽/мес</div>
+            </div>
+            <button style="background:white;color:#111;border:none;border-radius:10px;padding:9px;font-size:12px;font-weight:800;cursor:pointer;font-family:var(--font)">Купить</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden;">
+            <img src="/vtb/images/iphone.png" alt="iPhone 17 Pro" style="width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 8px 20px rgba(0,0,0,.4))" onerror="this.style.opacity='0.2'">
+          </div>
+        </div>
+
+        <!-- iPhone 17 -->
+        <div class="mob-pcard">
+          <div class="mob-pcard-img">
+            <div class="mob-pcard-badges"><span class="badge badge-new" style="font-size:9px">NEW</span></div>
+            <img src="/vtb/images/iphone.png" alt="iPhone 17" onerror="this.style.opacity='0.2'">
+          </div>
+          <div class="mob-pcard-body">
+            <div class="mob-pcard-name">iPhone 17</div>
+            <div class="mob-pcard-spec">128 ГБ</div>
+            <div class="mob-pcard-price">89 990 ₽</div>
+            <div class="mob-pcard-split">от 22 498 ₽/мес</div>
+            <button class="mob-pcard-btn">В корзину</button>
+          </div>
+        </div>
+
+        <!-- MacBook Air -->
+        <div class="mob-pcard">
+          <div class="mob-pcard-img">
+            <div class="mob-pcard-badges"><span class="badge badge-new" style="font-size:9px">NEW</span></div>
+            <img src="/vtb/images/macbook.png" alt="MacBook Air M4" onerror="this.style.opacity='0.2'">
+          </div>
+          <div class="mob-pcard-body">
+            <div class="mob-pcard-name">MacBook Air M4</div>
+            <div class="mob-pcard-spec">256 ГБ SSD</div>
+            <div class="mob-pcard-price">129 990 ₽</div>
+            <div class="mob-pcard-split">от 32 498 ₽/мес</div>
+            <button class="mob-pcard-btn">В корзину</button>
+          </div>
+        </div>
+
+        <!-- iPad Pro -->
+        <div class="mob-pcard">
+          <div class="mob-pcard-img">
+            <div class="mob-pcard-badges"><span class="badge badge-hit" style="font-size:9px">ХИТ</span></div>
+            <img src="/vtb/images/ipad.png" alt="iPad Pro M4" onerror="this.style.opacity='0.2'">
+          </div>
+          <div class="mob-pcard-body">
+            <div class="mob-pcard-name">iPad Pro M4</div>
+            <div class="mob-pcard-spec">11", 256 ГБ</div>
+            <div class="mob-pcard-price">109 990 ₽</div>
+            <div class="mob-pcard-split">от 27 498 ₽/мес</div>
+            <button class="mob-pcard-btn">В корзину</button>
+          </div>
+        </div>
+
+        <!-- AirPods Pro -->
+        <div class="mob-pcard">
+          <div class="mob-pcard-img">
+            <img src="/vtb/images/airpods.png" alt="AirPods Pro 3" onerror="this.style.opacity='0.2'">
+          </div>
+          <div class="mob-pcard-body">
+            <div class="mob-pcard-name">AirPods Pro 3</div>
+            <div class="mob-pcard-spec">MagSafe USB-C</div>
+            <div class="mob-pcard-price">24 990 ₽</div>
+            <div class="mob-pcard-split">от 6 248 ₽/мес</div>
+            <button class="mob-pcard-btn">В корзину</button>
+          </div>
+        </div>
+
+        <!-- Apple Watch -->
+        <div class="mob-pcard">
+          <div class="mob-pcard-img">
+            <div class="mob-pcard-badges"><span class="badge badge-new" style="font-size:9px">NEW</span></div>
+            <img src="/vtb/images/applewatch.png" alt="Apple Watch Ultra 3" onerror="this.style.opacity='0.2'">
+          </div>
+          <div class="mob-pcard-body">
+            <div class="mob-pcard-name">Watch Ultra 3</div>
+            <div class="mob-pcard-spec">49 мм Titanium</div>
+            <div class="mob-pcard-price">89 990 ₽</div>
+            <div class="mob-pcard-split">от 22 498 ₽/мес</div>
+            <button class="mob-pcard-btn">В корзину</button>
+          </div>
+        </div>
+
+        <!-- iPhone 16 sale -->
+        <div class="mob-pcard">
+          <div class="mob-pcard-img">
+            <div class="mob-pcard-badges"><span class="badge badge-sale" style="font-size:9px">−15%</span></div>
+            <img src="/vtb/images/iphone.png" alt="iPhone 16" onerror="this.style.opacity='0.2'">
+          </div>
+          <div class="mob-pcard-body">
+            <div class="mob-pcard-name">iPhone 16</div>
+            <div class="mob-pcard-spec">128 ГБ</div>
+            <div class="mob-pcard-price">69 990 ₽</div>
+            <div class="mob-pcard-split">от 17 498 ₽/мес</div>
+            <button class="mob-pcard-btn">В корзину</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="padding:14px 12px;">
+        <button class="load-more-btn" style="font-size:13px;padding:13px">Показать ещё</button>
+      </div>
+      <div style="height:8px"></div>
+    </div>
+
+  </div>
+
+  <!-- Mobile bottom split bar -->
+  <div class="mob-split-bar">
+    <div class="mob-split-bar-txt">
+      <div class="mob-split-bar-title">ВТБ Пай — сегодня 0 ₽</div>
+      <div class="mob-split-bar-desc">Первые 2 платежа без процентов</div>
+    </div>
+    <button class="mob-split-bar-btn" onclick="location.href='vtb-split-auth.html'">Оформить</button>
+  </div>
+
+</div>
+
+<script>
+function filterClick(el) {
+  el.closest('.filter-bar, .mob-filter-scroll')
+    .querySelectorAll('.filter-btn')
+    .forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function toggleWish(btn) {
+  btn.classList.toggle('wished');
+  const svg = btn.querySelector('svg');
+  if (btn.classList.contains('wished')) {
+    svg.setAttribute('fill', '#ff4d4d');
+    svg.setAttribute('stroke', '#ff4d4d');
+  } else {
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', '#374151');
+  }
+}
+
+// Color swatch switching
+document.querySelectorAll('.pcard-colors, .pcard-hero-colors').forEach(row => {
+  row.querySelectorAll('.color-swatch, .hero-swatch').forEach(sw => {
+    sw.addEventListener('click', () => {
+      row.querySelectorAll('.color-swatch, .hero-swatch').forEach(s => s.classList.remove('active'));
+      sw.classList.add('active');
+    });
+  });
+});
+
+document.querySelectorAll('.support-video').forEach(v => v.addEventListener('error', () => v.style.display = 'none'));
+</script>
+</body>
+</html>

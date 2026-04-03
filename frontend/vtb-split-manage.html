@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ВТБ Пай — Управление</title>
+<link rel="icon" type="image/png" sizes="32x32" href="https://s.vtb.ru/resources/favicons/favicon-32x32.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="https://s.vtb.ru/resources/favicons/favicon-16x16.png"/>
+<style>
+:root {
+  --blue:      #0054b3;
+  --blue-dark: #0a1628;
+  --blue-mid:  #1565c0;
+  --blue-lite: #e8f0fb;
+  --blue-pale: #f0f6ff;
+  --teal:      #26c6da;
+  --green:     #00c853;
+  --green-lite:#e8f5e9;
+  --orange:    #f57c00;
+  --orange-lite:#fff3e0;
+  --red:       #e53935;
+  --red-lite:  #ffebee;
+  --gray-bg:   #eef1f6;
+  --gray-card: #f5f7fa;
+  --gray-brd:  #e5e9f0;
+  --gray-txt:  #8a9ab5;
+  --text:      #111827;
+  --text-mid:  #374151;
+  --white:     #ffffff;
+  --nav-bg:    #162040;
+  --safe-b:    env(safe-area-inset-bottom, 0px);
+  --font:      -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Roboto', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--gray-bg); color: var(--text); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+/* ═══ DESKTOP SHELL ═══ */
+.d-wrap { display: none; min-height: 100vh; flex-direction: column; }
+
+.dh { background: var(--white); height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid var(--gray-brd); position: sticky; top: 0; z-index: 200; box-shadow: 0 1px 0 var(--gray-brd); }
+.dh-left { display: flex; align-items: center; }
+.dh-logo { display: flex; align-items: center; text-decoration: none; }
+.dh-logo img { height: 30px; width: auto; display: block; }
+.dh-logo-svg { display: none; align-items: center; gap: 8px; }
+.dh-logo-svg-bars { display: flex; flex-direction: column; gap: 3.5px; }
+.dh-logo-svg-bars span { display: block; background: var(--blue); border-radius: 2px; height: 3px; }
+.dh-logo-svg-bars span:nth-child(1){width:22px} .dh-logo-svg-bars span:nth-child(2){width:14px} .dh-logo-svg-bars span:nth-child(3){width:18px}
+.dh-logo-svg-text { font-size: 22px; font-weight: 900; color: var(--blue); letter-spacing: -.5px; }
+.dh-right { display: flex; align-items: center; gap: 8px; }
+.dh-search-btn { width: 40px; height: 40px; border-radius: 50%; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-mid); transition: background .15s; }
+.dh-search-btn:hover { background: var(--gray-bg); }
+
+.d-body { display: grid; grid-template-columns: 280px 1fr 324px; gap: 16px; max-width: 1320px; margin: 0 auto; padding: 20px 20px 48px; width: 100%; align-items: start; }
+
+/* LEFT SIDEBAR */
+.d-left { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 76px; }
+.sidebar-user { background: var(--white); border-radius: 18px; padding: 18px; display: flex; align-items: center; gap: 12px; cursor: pointer; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+.s-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--gray-bg); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.s-name { font-size: 16px; font-weight: 600; color: var(--text); line-height: 1.35; }
+.sidebar-nav { background: var(--white); border-radius: 18px; padding: 6px; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+.snav-a { display: flex; align-items: center; gap: 14px; padding: 14px 14px; border-radius: 12px; font-size: 15px; font-weight: 500; color: var(--text-mid); text-decoration: none; transition: all .15s ease; }
+.snav-a:hover { background: #f4f6fa; }
+.snav-a.active { background: #eef2f8; color: var(--text); font-weight: 600; }
+.snav-ico { flex-shrink: 0; color: var(--text-mid); opacity: .65; }
+.snav-a.active .snav-ico { opacity: 1; color: var(--text); }
+.sidebar-new { display: flex; align-items: center; gap: 14px; padding: 16px 18px; font-size: 15px; font-weight: 500; color: var(--text-mid); background: var(--white); border-radius: 18px; border: none; width: 100%; text-align: left; cursor: pointer; transition: background .12s; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+.sidebar-new:hover { background: #ebedf0; }
+.s-star-ico { flex-shrink: 0; opacity: .5; }
+
+.d-center { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.d-right { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 80px; }
+
+/* Support card */
+.support-card { border-radius: 20px; overflow: hidden; position: relative; min-height: 460px; display: flex; flex-direction: column; background: #0a2a6e; }
+.support-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.support-video-fallback { position: absolute; inset: 0; background: linear-gradient(160deg, #0d2e7a 0%, #1155cc 45%, #0a5fd4 70%, #1a89e0 100%); }
+.support-inner { position: relative; z-index: 1; padding: 24px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+.support-title { font-size: 24px; font-weight: 800; color: var(--white); margin-bottom: 8px; line-height: 1.2; }
+.support-sub { font-size: 14px; color: rgba(255,255,255,.75); line-height: 1.45; margin-bottom: 16px; }
+.support-bubbles { display: flex; flex-direction: column; gap: 8px; }
+.sb { padding: 10px 14px; border-radius: 14px; font-size: 13px; line-height: 1.4; max-width: 80%; }
+.sb-in  { background: rgba(255,255,255,.18); color: var(--white); align-self: flex-start; border-bottom-left-radius: 4px; }
+.sb-out { background: rgba(255,255,255,.28); color: var(--white); align-self: flex-end; border-bottom-right-radius: 4px; }
+.sb-dots { background: rgba(255,255,255,.18); padding: 10px 16px; border-radius: 14px; border-bottom-left-radius: 4px; display: flex; gap: 4px; align-items: center; align-self: flex-start; }
+.sb-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.6); }
+.support-robot-wrap { flex: 1; display: flex; align-items: flex-end; justify-content: center; margin: 8px -20px 0; overflow: hidden; }
+.support-robot-wrap img { width: 100%; max-width: 280px; object-fit: contain; display: block; }
+.support-msg-btn { background: var(--white); border-radius: 14px; padding: 14px 18px; margin-top: 12px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; border: none; width: 100%; text-align: left; transition: opacity .15s; }
+.support-msg-btn:hover { opacity: .92; }
+.support-msg-txt { font-size: 15px; font-weight: 600; color: var(--text); }
+.support-msg-badge { background: #e53935; color: var(--white); font-size: 12px; font-weight: 700; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+/* ═══ MOBILE SHELL ═══ */
+.m-wrap { display: flex; flex-direction: column; min-height: 100svh; }
+.mob-topbar { background: var(--blue-dark); padding: 12px 20px 10px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 200; }
+.mob-title { font-size: 17px; font-weight: 600; color: var(--white); }
+.mob-btns { display: flex; gap: 8px; }
+.mob-btn { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.12); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.mob-content { flex: 1; padding-bottom: calc(72px + var(--safe-b)); overflow-y: auto; }
+.mob-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 300; padding: 0 10px calc(8px + var(--safe-b)); pointer-events: none; transition: transform .3s cubic-bezier(.4,0,.2,1); }
+.mob-nav.hidden { transform: translateY(calc(100% + 16px)); }
+.mob-nav-inner { background: var(--nav-bg); border-radius: 22px; display: flex; align-items: center; padding: 2px 4px; pointer-events: all; box-shadow: 0 -4px 24px rgba(0,0,0,.28); }
+.nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 9px 2px 7px; font-size: 10px; font-weight: 500; color: rgba(255,255,255,.48); border: none; background: none; cursor: pointer; text-decoration: none; position: relative; transition: color .15s; }
+.nav-item.active { color: var(--white); }
+.nav-item svg { margin-bottom: 2px; }
+.nav-badge { position: absolute; top: 7px; right: calc(50% - 18px); background: #e53935; color: var(--white); font-size: 9px; font-weight: 700; width: 17px; height: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+@media (min-width: 768px) { .m-wrap { display: none; } .d-wrap { display: flex; } }
+@media (max-width: 767px)  { .d-wrap { display: none; } .m-wrap { display: flex; } }
+
+/* ═══════════════════════════════════════
+   SPLIT CARD — CENTER CONTENT
+═══════════════════════════════════════ */
+
+/* ── BACK BREADCRUMB ── */
+.breadcrumb {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; color: var(--gray-txt);
+  margin-bottom: 4px;
+}
+.breadcrumb a { color: var(--gray-txt); text-decoration: none; }
+.breadcrumb a:hover { color: var(--blue); }
+.breadcrumb-sep { opacity: .5; }
+.breadcrumb-cur { color: var(--text); font-weight: 500; }
+
+/* ── SPLIT HERO CARD ── */
+.split-hero {
+  border-radius: 24px; overflow: hidden;
+  position: relative; min-height: 200px;
+  background: linear-gradient(135deg, #0a1e5e 0%, #0054b3 45%, #1976d2 75%, #29b6f6 100%);
+  padding: 24px 24px 24px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.split-hero::before {
+  content: ''; position: absolute; top: -60px; right: -60px;
+  width: 240px; height: 240px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.1) 0%, transparent 65%);
+}
+.split-hero::after {
+  content: ''; position: absolute; bottom: -40px; left: 40px;
+  width: 160px; height: 160px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(41,182,246,.2) 0%, transparent 65%);
+}
+.sh-top { display: flex; align-items: flex-start; justify-content: space-between; position: relative; z-index: 1; }
+.sh-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,.15); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,.2); border-radius: 20px;
+  padding: 4px 12px; font-size: 11px; font-weight: 600; color: var(--white);
+  letter-spacing: .3px;
+}
+.sh-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); }
+.sh-status-btn {
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+  color: var(--white); font-size: 12px; font-weight: 600;
+  padding: 6px 14px; border-radius: 20px; cursor: pointer;
+  display: flex; align-items: center; gap: 6px; transition: background .2s;
+}
+.sh-status-btn:hover { background: rgba(255,255,255,.22); }
+
+.sh-product { position: relative; z-index: 1; margin-top: 16px; }
+.sh-product-name { font-size: 22px; font-weight: 900; color: var(--white); letter-spacing: -.4px; line-height: 1.1; margin-bottom: 4px; }
+.sh-product-sub { font-size: 13px; color: rgba(255,255,255,.65); margin-bottom: 16px; }
+
+.sh-amounts { display: flex; gap: 24px; position: relative; z-index: 1; }
+.sh-amount-block {}
+.sh-amount-lbl { font-size: 11px; color: rgba(255,255,255,.6); margin-bottom: 2px; }
+.sh-amount-val { font-size: 22px; font-weight: 900; color: var(--white); letter-spacing: -.5px; line-height: 1; }
+.sh-amount-sub { font-size: 11px; color: rgba(255,255,255,.55); margin-top: 2px; }
+.sh-divider { width: 1px; background: rgba(255,255,255,.2); border-radius: 1px; }
+
+/* ── PROGRESS BAR (payments) ── */
+.payment-progress {
+  background: var(--white); border-radius: 20px; padding: 22px;
+}
+.pp-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.pp-title { font-size: 17px; font-weight: 800; color: var(--text); }
+.pp-count { font-size: 13px; color: var(--gray-txt); }
+
+.pp-bars { display: flex; gap: 5px; margin-bottom: 10px; }
+.pp-bar { flex: 1; height: 6px; border-radius: 3px; background: var(--gray-brd); }
+.pp-bar.done { background: var(--blue); }
+.pp-bar.next { background: rgba(0,84,179,.3); }
+
+.pp-dates { display: flex; justify-content: space-between; font-size: 11px; color: var(--gray-txt); margin-bottom: 18px; }
+
+/* Schedule list */
+.sch-list { display: flex; flex-direction: column; gap: 0; }
+.sch-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 0; border-bottom: 1px solid var(--gray-brd);
+}
+.sch-row:last-child { border-bottom: none; }
+.sch-icon {
+  width: 38px; height: 38px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.sch-icon.done { background: var(--green-lite); }
+.sch-icon.next { background: var(--blue-lite); }
+.sch-icon.future { background: var(--gray-card); }
+.sch-info { flex: 1; }
+.sch-date { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 1px; }
+.sch-date-sub { font-size: 12px; color: var(--gray-txt); }
+.sch-amt { text-align: right; }
+.sch-amt-val { font-size: 15px; font-weight: 700; color: var(--text); }
+.sch-amt-val.done { color: var(--green); }
+.sch-amt-tag { font-size: 10px; color: var(--gray-txt); margin-top: 1px; }
+.sch-amt-tag.pct0 { color: #2e7d32; }
+.sch-amt-tag.pct30 { color: var(--orange); }
+
+/* ── NEXT PAYMENT HIGHLIGHT ── */
+.next-payment-card {
+  background: var(--blue-pale); border-radius: 16px; padding: 16px;
+  border: 1.5px solid rgba(0,84,179,.15); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 14px;
+}
+.np-icon {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: var(--blue); display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.np-info { flex: 1; }
+.np-label { font-size: 12px; color: var(--text-mid); margin-bottom: 3px; }
+.np-date { font-size: 16px; font-weight: 800; color: var(--text); margin-bottom: 2px; }
+.np-sub { font-size: 12px; color: var(--gray-txt); }
+.np-amount { text-align: right; }
+.np-amount-val { font-size: 20px; font-weight: 900; color: var(--blue); letter-spacing: -.5px; }
+.np-amount-sub { font-size: 11px; color: var(--gray-txt); margin-top: 2px; }
+
+/* ── PAYMENT CARD ── */
+.card-section {
+  background: var(--white); border-radius: 20px; padding: 22px;
+}
+.cs-title { font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 16px; }
+.pay-card-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px; background: var(--gray-card); border-radius: 14px;
+  margin-bottom: 10px; cursor: pointer; transition: background .15s;
+}
+.pay-card-row:hover { background: #ebedf2; }
+.pay-card-logo {
+  width: 48px; height: 32px; border-radius: 8px;
+  background: var(--blue-dark); display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; overflow: hidden;
+}
+.pay-card-info { flex: 1; }
+.pay-card-num { font-size: 14px; font-weight: 600; color: var(--text); }
+.pay-card-type { font-size: 12px; color: var(--gray-txt); }
+.pay-card-check {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--blue); display: flex; align-items: center; justify-content: center;
+}
+.pay-card-add {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; border: 1.5px dashed var(--gray-brd); border-radius: 14px;
+  cursor: pointer; color: var(--blue); font-size: 14px; font-weight: 600;
+  transition: border-color .15s, background .15s; background: none;
+  font-family: var(--font); width: 100%; text-align: left;
+}
+.pay-card-add:hover { border-color: var(--blue); background: var(--blue-pale); }
+
+/* ── ACTIONS GRID ── */
+.actions-section { background: var(--white); border-radius: 20px; padding: 22px; }
+.actions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.action-btn {
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding: 16px; border-radius: 16px; cursor: pointer; border: none;
+  font-family: var(--font); text-align: left; transition: all .18s;
+  gap: 10px;
+}
+.action-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+.action-btn:active { transform: scale(.97); }
+.action-btn.blue   { background: var(--blue-lite); }
+.action-btn.green  { background: var(--green-lite); }
+.action-btn.orange { background: var(--orange-lite); }
+.action-btn.red    { background: var(--red-lite); }
+.action-ico {
+  width: 42px; height: 42px; border-radius: 13px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.action-ico.blue   { background: rgba(0,84,179,.12); }
+.action-ico.green  { background: rgba(0,200,83,.12); }
+.action-ico.orange { background: rgba(245,124,0,.12); }
+.action-ico.red    { background: rgba(229,57,53,.1); }
+.action-label { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.2; margin-bottom: 2px; }
+.action-desc  { font-size: 11px; color: var(--gray-txt); line-height: 1.4; }
+
+/* ── NOTIFICATIONS TOGGLE ── */
+.notif-section { background: var(--white); border-radius: 20px; padding: 22px; }
+.notif-row {
+  display: flex; align-items: center; gap: 14px; padding: 12px 0;
+  border-bottom: 1px solid var(--gray-brd);
+}
+.notif-row:last-child { border-bottom: none; }
+.notif-ico { width: 40px; height: 40px; border-radius: 12px; background: var(--blue-lite); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.notif-info { flex: 1; }
+.notif-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 1px; }
+.notif-desc { font-size: 12px; color: var(--gray-txt); }
+/* Toggle switch */
+.toggle { position: relative; width: 48px; height: 28px; flex-shrink: 0; }
+.toggle input { opacity: 0; width: 0; height: 0; }
+.toggle-track {
+  position: absolute; inset: 0; background: var(--gray-brd);
+  border-radius: 14px; cursor: pointer; transition: background .2s;
+}
+.toggle input:checked + .toggle-track { background: var(--blue); }
+.toggle-thumb {
+  position: absolute; top: 3px; left: 3px;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--white); transition: left .2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,.2); pointer-events: none;
+}
+.toggle input:checked ~ .toggle-thumb { left: 23px; }
+
+/* ── HISTORY ── */
+.hist-section { background: var(--white); border-radius: 20px; padding: 22px; }
+.hist-item {
+  display: flex; align-items: center; gap: 14px; padding: 12px 0;
+  border-bottom: 1px solid var(--gray-brd);
+}
+.hist-item:last-child { border-bottom: none; }
+.hist-ico { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.hist-ico.paid { background: var(--green-lite); }
+.hist-ico.upcoming { background: var(--blue-lite); }
+.hist-info { flex: 1; }
+.hist-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 1px; }
+.hist-date { font-size: 12px; color: var(--gray-txt); }
+.hist-amt { font-size: 15px; font-weight: 700; }
+.hist-amt.paid { color: var(--green); }
+.hist-amt.upcoming { color: var(--text); }
+
+/* ── MODAL OVERLAY ── */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.45);
+  display: flex; align-items: flex-end; justify-content: center;
+  z-index: 500; opacity: 0; pointer-events: none;
+  transition: opacity .25s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal-sheet {
+  background: var(--white); border-radius: 24px 24px 0 0;
+  padding: 8px 24px 32px; width: 100%; max-width: 480px;
+  transform: translateY(100%); transition: transform .3s cubic-bezier(.4,0,.2,1);
+}
+.modal-overlay.open .modal-sheet { transform: translateY(0); }
+.modal-handle { width: 36px; height: 4px; background: var(--gray-brd); border-radius: 2px; margin: 12px auto 20px; }
+.modal-title { font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+.modal-sub { font-size: 14px; color: var(--text-mid); line-height: 1.5; margin-bottom: 20px; }
+.modal-warn { background: var(--orange-lite); border-radius: 12px; padding: 12px 14px; font-size: 13px; color: var(--orange); font-weight: 500; margin-bottom: 20px; display: flex; gap: 8px; align-items: flex-start; line-height: 1.4; }
+.modal-btns { display: flex; flex-direction: column; gap: 10px; }
+.modal-btn-primary { background: var(--blue); color: var(--white); border: none; border-radius: 60px; padding: 16px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: var(--font); transition: background .2s; }
+.modal-btn-primary:hover { background: #003d8a; }
+.modal-btn-primary.danger { background: var(--red); }
+.modal-btn-primary.danger:hover { background: #c62828; }
+.modal-btn-secondary { background: var(--gray-card); color: var(--text); border: none; border-radius: 60px; padding: 16px; font-size: 16px; font-weight: 600; cursor: pointer; font-family: var(--font); transition: background .2s; }
+.modal-btn-secondary:hover { background: var(--gray-brd); }
+
+/* Tooltip snackbar */
+.snackbar {
+  position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: #111827; color: var(--white); font-size: 14px; font-weight: 500;
+  padding: 12px 20px; border-radius: 60px; z-index: 600;
+  opacity: 0; transition: all .3s; white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+.snackbar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Section title */
+.sec-title { font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 14px; letter-spacing: -.2px; }
+
+/* Fade anim */
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+.fu{animation:fadeUp .38s ease both}
+.fu:nth-child(1){animation-delay:.05s}.fu:nth-child(2){animation-delay:.10s}
+.fu:nth-child(3){animation-delay:.15s}.fu:nth-child(4){animation-delay:.20s}
+.fu:nth-child(5){animation-delay:.25s}.fu:nth-child(6){animation-delay:.30s}
+.fu:nth-child(7){animation-delay:.35s}.fu:nth-child(8){animation-delay:.40s}
+</style>
+</head>
+<body>
+
+<!-- ═══ DESKTOP ═══ -->
+<div class="d-wrap">
+  <header class="dh">
+    <div class="dh-left">
+      <a href="vtb.html" class="dh-logo">
+        <img src="https://h.vtb.ru/projects/vtbfl/files/MainLogo/MainLogoVTB.png" alt="ВТБ"
+          onerror="this.style.display='none'; document.querySelector('.dh-logo-svg').style.display='flex'">
+        <span class="dh-logo-svg">
+          <span class="dh-logo-svg-bars"><span></span><span></span><span></span></span>
+          <span class="dh-logo-svg-text">ВТБ</span>
+        </span>
+      </a>
+    </div>
+    <div class="dh-right">
+      <button class="dh-search-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="d-body">
+
+    <!-- SIDEBAR -->
+    <aside class="d-left">
+      <div class="sidebar-user">
+        <div class="s-avatar">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8a9ab5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg>
+        </div>
+        <div class="s-name" onclick="window.location.href='vtb-main-limit_exceeded.html'">Клиент<br>С_покупкой</div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="vtb-main-limit_exceeded.html" class="snav-a">
+          <span class="snav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg></span>
+          Главная
+        </a>
+        <a href="#" class="snav-a">
+          <span class="snav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16l-4-4 4-4"/><path d="M17 8l4 4-4 4"/><line x1="3" y1="12" x2="21" y2="12"/></svg></span>
+          Платежи
+        </a>
+        <a href="#" class="snav-a">
+          <span class="snav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+          История
+        </a>
+        <a href="#" class="snav-a">
+          <span class="snav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></span>
+          Справки
+        </a>
+        <a href="#" class="snav-a active">
+          <span class="snav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></span>
+          Продукты
+        </a>
+      </nav>
+      <button class="sidebar-new">
+        <span class="s-star-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a9ab5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.8 5.5H19l-4.6 3.3 1.8 5.5L12 13l-4.2 3.3 1.8-5.5L5 7.5h5.2L12 2z"/></svg></span>
+        Открыть новый продукт
+      </button>
+    </aside>
+
+    <!-- CENTER -->
+    <main class="d-center" id="d-content">
+      <!-- injected by renderPage() -->
+    </main>
+
+    <!-- RIGHT -->
+    <aside class="d-right">
+      <div class="support-card fu">
+        <video class="support-video" src="https://s.vtb.ru/mf/mf_1488_aside/0.1.2/static/media/mass3.361326d7.mp4" autoplay loop muted playsinline></video>
+        <div class="support-video-fallback"></div>
+        <div class="support-inner">
+          <div class="support-title">Поддержка 24/7</div>
+          <div class="support-sub">Помощник ВТБ мгновенно ответит на ваши вопросы.</div>
+          <div class="support-bubbles">
+            <div class="sb sb-in">Помочь с платежом?</div>
+            <div class="sb sb-out">Хочу перенести дату</div>
+            <div class="sb-dots"><div class="sb-dot"></div><div class="sb-dot" style="opacity:.45"></div><div class="sb-dot" style="opacity:.25"></div></div>
+          </div>
+          <div class="support-robot-wrap">
+            <img src="https://s.vtb.ru/mf/mf_1488_aside/0.1.2/static/media/robot.cfd430f8.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <button class="support-msg-btn">
+            <span class="support-msg-txt">Новое сообщение</span>
+            <span class="support-msg-badge">6</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ═══ MOBILE ═══ -->
+<div class="m-wrap">
+  <div class="mob-topbar">
+    <button class="mob-btn" onclick="history.back()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <span class="mob-title">ВТБ Пай</span>
+    <button class="mob-btn">
+      <svg width="16" height="3" viewBox="0 0 18 4" fill="none"><circle cx="2" cy="2" r="2" fill="white"/><circle cx="9" cy="2" r="2" fill="white"/><circle cx="16" cy="2" r="2" fill="white"/></svg>
+    </button>
+  </div>
+  <div class="mob-content" id="mob-scroll">
+    <div id="m-content" style="padding:14px 14px 0; display:flex; flex-direction:column; gap:12px;">
+      <!-- injected -->
+    </div>
+    <div style="height:16px"></div>
+  </div>
+  <nav class="mob-nav" id="mob-nav">
+    <div class="mob-nav-inner">
+      <a href="vtb-main-limit_exceeded.html" class="nav-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>Главная</a>
+      <a href="#" class="nav-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16l-4-4 4-4"/><path d="M17 8l4 4-4 4"/><line x1="3" y1="12" x2="21" y2="12"/></svg>Платежи</a>
+      <a href="#" class="nav-item active"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>Продукты</a>
+      <a href="#" class="nav-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>История</a>
+      <a href="#" class="nav-item" style="position:relative"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="nav-badge">6</span>Чат</a>
+    </div>
+  </nav>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-early" onclick="if(event.target===this)closeModal('modal-early')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Досрочное погашение</div>
+    <div class="modal-sub">Вы погасите оставшийся долг одним платежом без штрафов и комиссий.</div>
+    <div class="modal-warn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" flex-shrink="0" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r=".5" fill="currentColor"/></svg>
+      Сумма досрочного погашения: <strong>65 730 ₽</strong> (3 оставшихся платежа)
+    </div>
+    <div class="modal-btns">
+      <button class="modal-btn-primary" onclick="doAction('early')">Погасить досрочно</button>
+      <button class="modal-btn-secondary" onclick="closeModal('modal-early')">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-pause" onclick="if(event.target===this)closeModal('modal-pause')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Отсрочка платежа</div>
+    <div class="modal-sub">Перенесите следующий платёж на 2 недели. Доступно 1 раз за всё время действия Пайа.</div>
+    <div class="modal-warn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r=".5" fill="currentColor"/></svg>
+      Следующий платёж 28 мая перенесётся на 11 июня. Переплата не начисляется.
+    </div>
+    <div class="modal-btns">
+      <button class="modal-btn-primary" onclick="doAction('pause')">Перенести платёж</button>
+      <button class="modal-btn-secondary" onclick="closeModal('modal-pause')">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-card" onclick="if(event.target===this)closeModal('modal-card')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Сменить карту списания</div>
+    <div class="modal-sub">Выберите карту, с которой будут списываться платежи по Пайу.</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px">
+      <div class="pay-card-row" onclick="selectCard(this,'•••• 2326')">
+        <div class="pay-card-logo"><svg width="28" height="18" viewBox="0 0 40 26" fill="none"><rect width="40" height="26" rx="4" fill="#1a237e"/><circle cx="15" cy="13" r="7" fill="#e53935" opacity=".9"/><circle cx="25" cy="13" r="7" fill="#ff9800" opacity=".85"/></svg></div>
+        <div class="pay-card-info"><div class="pay-card-num">•••• 2326</div><div class="pay-card-type">Мир · Дебетовая · Активна</div></div>
+        <div class="pay-card-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="pay-card-row" onclick="selectCard(this,'•••• 9520')" style="opacity:.7">
+        <div class="pay-card-logo"><svg width="28" height="18" viewBox="0 0 40 26" fill="none"><rect width="40" height="26" rx="4" fill="#1b5e20"/><text x="4" y="18" font-size="10" fill="white" font-weight="bold">МИР</text></svg></div>
+        <div class="pay-card-info"><div class="pay-card-num">•••• 9520</div><div class="pay-card-type">Мир · Пушкинская карта</div></div>
+        <div style="width:22px;height:22px;border-radius:50%;border:2px solid var(--gray-brd)"></div>
+      </div>
+    </div>
+    <div class="modal-btns">
+      <button class="modal-btn-primary" onclick="doAction('card')">Сохранить</button>
+      <button class="modal-btn-secondary" onclick="closeModal('modal-card')">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-cancel" onclick="if(event.target===this)closeModal('modal-cancel')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Отменить Пай?</div>
+    <div class="modal-sub">Это действие необратимо. Вам нужно будет вернуть полную стоимость товара единовременно.</div>
+    <div class="modal-warn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r=".5" fill="currentColor"/></svg>
+      К возврату: <strong>65 730 ₽</strong> (остаток долга). Списание произойдёт с карты •••• 2326.
+    </div>
+    <div class="modal-btns">
+      <button class="modal-btn-primary danger" onclick="doAction('cancel')">Да, отменить Пай</button>
+      <button class="modal-btn-secondary" onclick="closeModal('modal-cancel')">Нет, оставить</button>
+    </div>
+  </div>
+</div>
+
+<!-- SNACKBAR -->
+<div class="snackbar" id="snackbar"></div>
+
+<script>
+/* ── DATA ── */
+const PURCHASE = {
+  name: 'iPhone 17 Pro',
+  sub: '256 ГБ · Белый титан · restore:',
+  total: 119990,
+  paid: 65730,
+  remaining: 65730,
+  plan: 6,           // 6 платежей раз в месяц
+  paidCount: 3,
+  paymentAmt: 21910,
+  card: '•••• 2326',
+};
+
+const SCHEDULE = [
+  { date: '28 февраля', done: true,  amt: 21910, pct: '0%',   label: 'Оплачен' },
+  { date: '28 марта',   done: true,  amt: 21910, pct: '0%',   label: 'Оплачен' },
+  { date: '28 апреля',  done: true,  amt: 21910, pct: '43%',  label: 'Оплачен' },
+  { date: '28 мая',     done: false, amt: 21910, pct: '43%',  label: 'Следующий' },
+  { date: '28 июня',    done: false, amt: 21910, pct: '43%',  label: 'Ожидание' },
+  { date: '28 июля',    done: false, amt: 21910, pct: '43%',  label: 'Ожидание' },
+];
+
+const fmt = n => n.toLocaleString('ru-RU') + '\u00a0₽';
+const pct = Math.round(PURCHASE.paidCount / PURCHASE.plan * 100);
+
+/* ── RENDER ── */
+function buildContent() {
+  return `
+    <!-- Breadcrumb -->
+
+    <!-- Hero card -->
+    <div class="split-hero fu">
+      <div class="sh-top">
+        <div class="sh-badge"><div class="sh-badge-dot"></div>Активный Пай</div>
+        <button class="sh-status-btn" onclick="showSnack('Помощь по договору — в чате поддержки')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r=".5" fill="currentColor"/></svg>
+          Договор
+        </button>
+      </div>
+      <div class="sh-product">
+        <div class="sh-product-name">${PURCHASE.name}</div>
+        <div class="sh-product-sub">${PURCHASE.sub}</div>
+        <div class="sh-amounts">
+          <div class="sh-amount-block">
+            <div class="sh-amount-lbl">Оплачено</div>
+            <div class="sh-amount-val">${fmt(PURCHASE.paid)}</div>
+            <div class="sh-amount-sub">${PURCHASE.paidCount} из ${PURCHASE.plan} платежей</div>
+          </div>
+          <div class="sh-divider"></div>
+          <div class="sh-amount-block">
+            <div class="sh-amount-lbl">Осталось</div>
+            <div class="sh-amount-val">${fmt(PURCHASE.remaining)}</div>
+            <div class="sh-amount-sub">${PURCHASE.plan - PURCHASE.paidCount} платежа</div>
+          </div>
+          <div class="sh-divider"></div>
+          <div class="sh-amount-block">
+            <div class="sh-amount-lbl">Карта</div>
+            <div class="sh-amount-val" style="font-size:16px">${PURCHASE.card}</div>
+            <div class="sh-amount-sub">Дебетовая</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress + Schedule -->
+    <div class="payment-progress fu">
+      <div class="pp-header">
+        <div class="pp-title">График платежей</div>
+        <div class="pp-count">${PURCHASE.paidCount} из ${PURCHASE.plan} оплачено</div>
+      </div>
+
+      <!-- Bars -->
+      <div class="pp-bars">
+        ${SCHEDULE.map((s,i) => `<div class="pp-bar ${s.done ? 'done' : (i===PURCHASE.paidCount ? 'next' : '')}"></div>`).join('')}
+      </div>
+      <div class="pp-dates">
+        <span>28 февраля</span>
+        <span style="color:var(--blue);font-weight:600">28 мая — следующий</span>
+        <span>28 июля</span>
+      </div>
+
+      <!-- Next payment highlight -->
+      <div class="next-payment-card">
+        <div class="np-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="np-info">
+          <div class="np-label">Следующий платёж</div>
+          <div class="np-date">28 мая 2025</div>
+          <div class="np-sub">Спишется с карты ${PURCHASE.card} автоматически</div>
+        </div>
+        <div class="np-amount">
+          <div class="np-amount-val">${fmt(PURCHASE.paymentAmt)}</div>
+          <div class="np-amount-sub">43% годовых</div>
+        </div>
+      </div>
+
+      <!-- Schedule list -->
+      <div class="sch-list">
+        ${SCHEDULE.map((s, i) => {
+          const isNext = !s.done && i === PURCHASE.paidCount;
+          const iconType = s.done ? 'done' : (isNext ? 'next' : 'future');
+          const iconSvg = s.done
+            ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00c853" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>`
+            : isNext
+            ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0054b3" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`
+            : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a9ab5" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
+          return `
+          <div class="sch-row">
+            <div class="sch-icon ${iconType}">${iconSvg}</div>
+            <div class="sch-info">
+              <div class="sch-date">${s.date}${isNext ? ' <span style="font-size:10px;background:var(--blue);color:white;border-radius:8px;padding:1px 7px;font-weight:600;margin-left:4px">Следующий</span>' : ''}</div>
+              <div class="sch-date-sub">${s.label}</div>
+            </div>
+            <div class="sch-amt">
+              <div class="sch-amt-val ${s.done ? 'done' : ''}">${s.done ? '−\u00a0' : ''}${fmt(s.amt)}</div>
+              <div class="sch-amt-tag ${s.pct === '0%' ? 'pct0' : 'pct30'}">${s.pct}</div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions-section fu">
+      <div class="sec-title">Управление</div>
+      <div class="actions-grid">
+        <button class="action-btn blue" onclick="openModal('modal-early')">
+          <div class="action-ico blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0054b3" stroke-width="2" stroke-linecap="round"><path d="M12 2v6m0 0l3-3m-3 3L9 5"/><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 2"/></svg>
+          </div>
+          <div>
+            <div class="action-label">Досрочное погашение</div>
+            <div class="action-desc">Закройте долг одним платежом без штрафов</div>
+          </div>
+        </button>
+        <button class="action-btn orange" onclick="openModal('modal-pause')">
+          <div class="action-ico orange">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f57c00" stroke-width="2" stroke-linecap="round"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          </div>
+          <div>
+            <div class="action-label">Перенести платёж</div>
+            <div class="action-desc">Отсрочка на 2 недели, 1 раз за Пай</div>
+          </div>
+        </button>
+        <button class="action-btn green" onclick="openModal('modal-card')">
+          <div class="action-ico green">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00c853" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <div>
+            <div class="action-label">Сменить карту</div>
+            <div class="action-desc">Измените карту для списания платежей</div>
+          </div>
+        </button>
+        <button class="action-btn red" onclick="openModal('modal-cancel')">
+          <div class="action-ico red">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          </div>
+          <div>
+            <div class="action-label">Отменить Пай</div>
+            <div class="action-desc">Вернуть товар и закрыть договор</div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Notifications -->
+    <div class="notif-section fu">
+      <div class="sec-title">Уведомления</div>
+      <div class="notif-row">
+        <div class="notif-ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0054b3" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </div>
+        <div class="notif-info">
+          <div class="notif-title">За 3 дня до платежа</div>
+          <div class="notif-desc">Напомним о предстоящем списании</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" checked onchange="showSnack(this.checked ? 'Уведомления включены' : 'Уведомления отключены')">
+          <div class="toggle-track"></div>
+          <div class="toggle-thumb"></div>
+        </label>
+      </div>
+      <div class="notif-row">
+        <div class="notif-ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0054b3" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="notif-info">
+          <div class="notif-title">Push о списании</div>
+          <div class="notif-desc">Уведомление в день платежа</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" checked onchange="showSnack(this.checked ? 'Уведомления включены' : 'Уведомления отключены')">
+          <div class="toggle-track"></div>
+          <div class="toggle-thumb"></div>
+        </label>
+      </div>
+      <div class="notif-row">
+        <div class="notif-ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0054b3" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="notif-info">
+          <div class="notif-title">Email-квитанции</div>
+          <div class="notif-desc">После каждого успешного платежа</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" onchange="showSnack(this.checked ? 'Email-квитанции включены' : 'Email-квитанции отключены')">
+          <div class="toggle-track"></div>
+          <div class="toggle-thumb"></div>
+        </label>
+      </div>
+    </div>
+
+    <!-- History -->
+    <div class="hist-section fu">
+      <div class="sec-title">История операций</div>
+      ${SCHEDULE.filter(s => s.done).map(s => `
+        <div class="hist-item">
+          <div class="hist-ico paid">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00c853" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <div class="hist-info">
+            <div class="hist-title">Платёж по Пайу</div>
+            <div class="hist-date">${s.date} 2025 · ${s.pct}</div>
+          </div>
+          <div class="hist-amt paid">−${fmt(s.amt)}</div>
+        </div>
+      `).join('')}
+      ${SCHEDULE.filter(s => !s.done).map((s,i) => `
+        <div class="hist-item">
+          <div class="hist-ico upcoming">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0054b3" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="hist-info">
+            <div class="hist-title">Предстоящий платёж</div>
+            <div class="hist-date">${s.date} 2025 · ${s.pct}</div>
+          </div>
+          <div class="hist-amt upcoming">${fmt(s.amt)}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+/* ── INIT ── */
+document.getElementById('d-content').innerHTML = buildContent();
+document.getElementById('m-content').innerHTML = buildContent();
+
+/* ── MODALS ── */
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function doAction(type) {
+  const msgs = {
+    early: '✅ Досрочное погашение оформлено',
+    pause: '✅ Платёж перенесён на 11 июня',
+    card:  '✅ Карта для списания изменена',
+    cancel:'❌ Пай отменён',
+  };
+  document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+  showSnack(msgs[type]);
+}
+
+function selectCard(row, num) {
+  document.querySelectorAll('#modal-card .pay-card-row').forEach(r => {
+    r.style.opacity = '.7';
+    r.querySelector('div:last-child').style.cssText = 'width:22px;height:22px;border-radius:50%;border:2px solid var(--gray-brd)';
+  });
+  row.style.opacity = '1';
+  row.querySelector('div:last-child').innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>';
+  row.querySelector('div:last-child').style.cssText = 'width:22px;height:22px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center';
+}
+
+/* ── SNACKBAR ── */
+let snackTimer;
+function showSnack(msg) {
+  const el = document.getElementById('snackbar');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(snackTimer);
+  snackTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+/* ── MOBILE NAV ── */
+(function(){
+  const nav = document.getElementById('mob-nav');
+  const sc = document.getElementById('mob-scroll');
+  if(!nav || !sc) return;
+  let last = 0, tick = false;
+  sc.addEventListener('scroll', () => {
+    if(tick) return; tick = true;
+    requestAnimationFrame(() => {
+      const y = sc.scrollTop;
+      if(y > last+5 && y > 60) nav.classList.add('hidden');
+      else if(y < last-5) nav.classList.remove('hidden');
+      last = y; tick = false;
+    });
+  }, {passive:true});
+})();
+
+/* Video fallback */
+document.querySelectorAll('.support-video').forEach(v => v.addEventListener('error', () => v.style.display='none'));
+</script>
+</body>
+</html>

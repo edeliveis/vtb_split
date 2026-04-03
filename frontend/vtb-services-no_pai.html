@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ВТБ Онлайн — Продукты</title>
+<link rel="icon" type="image/png" sizes="32x32" href="https://s.vtb.ru/resources/favicons/favicon-32x32.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="https://s.vtb.ru/resources/favicons/favicon-16x16.png"/>
+<style>
+:root {
+  --blue:      #0054b3;
+  --blue-dark: #0a1628;
+  --blue-mid:  #1565c0;
+  --blue-lite: #e8f0fb;
+  --teal:      #26c6da;
+  --gray-bg:   #eef1f6;
+  --gray-card: #f5f7fa;
+  --gray-brd:  #e5e9f0;
+  --gray-txt:  #8a9ab5;
+  --text:      #111827;
+  --text-mid:  #374151;
+  --white:     #ffffff;
+  --nav-bg:    #162040;
+  --safe-b:    env(safe-area-inset-bottom, 0px);
+  --font:      -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Roboto', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--gray-bg); color: var(--text); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+/* ═══════════════════════════════════════
+   DESKTOP
+═══════════════════════════════════════ */
+.d-wrap { display: none; min-height: 100vh; flex-direction: column; }
+
+/* ── DESKTOP HEADER ── */
+.dh {
+  background: var(--white);
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--gray-brd);
+  position: sticky; top: 0; z-index: 200;
+  box-shadow: 0 1px 0 var(--gray-brd);
+}
+.dh-left { display: flex; align-items: center; }
+.dh-logo {
+  display: flex; align-items: center; text-decoration: none;
+}
+.dh-logo img { height: 30px; width: auto; display: block; }
+/* fallback if img fails */
+.dh-logo-svg { display: none; align-items: center; gap: 8px; }
+.dh-logo-svg-bars { display: flex; flex-direction: column; gap: 3.5px; }
+.dh-logo-svg-bars span { display: block; background: var(--blue); border-radius: 2px; height: 3px; }
+.dh-logo-svg-bars span:nth-child(1) { width: 22px; }
+.dh-logo-svg-bars span:nth-child(2) { width: 14px; }
+.dh-logo-svg-bars span:nth-child(3) { width: 18px; }
+.dh-logo-svg-text { font-size: 22px; font-weight: 900; color: var(--blue); letter-spacing: -.5px; }
+.dh-right { display: flex; align-items: center; gap: 8px; }
+.dh-search-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: none; background: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-mid); transition: background .15s;
+}
+.dh-search-btn:hover { background: var(--gray-bg); }
+
+/* ── DESKTOP BODY ── */
+.d-body {
+  display: grid;
+  grid-template-columns: 280px 1fr 324px;
+  gap: 16px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px 20px 48px;
+  width: 100%;
+  align-items: start;
+}
+
+/* ── LEFT SIDEBAR ── */
+.d-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 76px;
+}
+
+/* Более “воздушные” карточки */
+.sidebar-user,
+.sidebar-nav,
+.sidebar-new {
+  box-shadow: 0 1px 2px rgba(16,24,40,.04);
+}
+
+/* User card как в ВТБ */
+.sidebar-user {
+  padding: 18px;
+  border-radius: 18px;
+}
+
+/* Имя чуть крупнее */
+.s-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Меню — мягкие hover и spacing */
+.snav-a {
+  padding: 16px 18px;
+  font-size: 15px;
+  border-bottom: none;
+}
+
+.snav-a + .snav-a {
+  margin-top: 2px;
+}
+
+/* Hover как в ВТБ */
+.snav-a:hover {
+  background: #f3f5f9;
+}
+
+/* Активный пункт */
+.snav-a.active {
+  background: #eef2f8;
+  font-weight: 600;
+}
+
+/* Иконки мягче */
+.snav-ico {
+  opacity: 0.7;
+}
+
+/* Кнопка снизу */
+.sidebar-new {
+  padding: 16px 18px;
+  border-radius: 18px;
+  font-weight: 500;
+}
+
+/* User card */
+.sidebar-user {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 16px 16px;
+  display: flex; align-items: center; gap: 12px;
+  cursor: pointer;
+}
+.s-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--gray-bg);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.s-name { font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.35; }
+
+/* Nav list */
+.sidebar-nav {
+  background: var(--white);
+  border-radius: 18px;
+  padding: 6px;
+}
+.snav-a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-mid);
+  text-decoration: none;
+  transition: all .15s ease;
+}
+.snav-a:last-child { border-bottom: none; }
+.snav-a:hover {
+  background: #f4f6fa;
+}
+.snav-a.active {
+  background: #eef2f8; /* светлая плашка */
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.02);
+}
+.snav-ico { flex-shrink: 0; color: var(--text-mid); opacity: .65; }
+.snav-a.active .snav-ico { opacity: 1; color: var(--text); }
+
+/* "Открыть новый продукт" */
+.sidebar-new {
+  display: flex; align-items: center; gap: 14px;
+  padding: 15px 18px;
+  font-size: 15px; font-weight: 500; color: var(--text-mid);
+  background: var(--white);
+  border-radius: 16px;
+  border: none; width: 100%; text-align: left;
+  cursor: pointer; transition: background .12s;
+}
+.sidebar-new:hover { background: #ebedf0; }
+.s-star-ico { flex-shrink: 0; opacity: .5; }
+
+/* ── CENTER ── */
+.d-center { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+/* ── RIGHT PANEL ── */
+.d-right {
+  display: flex; flex-direction: column; gap: 12px;
+  position: sticky; top: 80px;
+}
+
+/* Support card */
+.support-card {
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  min-height: 460px;
+  display: flex; flex-direction: column;
+  background: #0a2a6e;
+}
+.support-video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.support-video-fallback {
+  position: absolute; inset: 0;
+  background: linear-gradient(160deg, #0d2e7a 0%, #1155cc 45%, #0a5fd4 70%, #1a89e0 100%);
+}
+.support-inner {
+  position: relative; z-index: 1;
+  padding: 24px 20px 20px;
+  display: flex; flex-direction: column;
+  flex: 1;
+}
+.support-title { font-size: 24px; font-weight: 800; color: var(--white); margin-bottom: 8px; line-height: 1.2; }
+.support-sub { font-size: 14px; color: rgba(255,255,255,.75); line-height: 1.45; margin-bottom: 16px; }
+.support-bubbles { display: flex; flex-direction: column; gap: 8px; margin-bottom: 0; }
+.sb { 
+  padding: 10px 14px; border-radius: 14px;
+  font-size: 13px; line-height: 1.4; max-width: 80%;
+}
+.sb-in  { background: rgba(255,255,255,.18); color: var(--white); align-self: flex-start; border-bottom-left-radius: 4px; }
+.sb-out { background: rgba(255,255,255,.28); color: var(--white); align-self: flex-end;   border-bottom-right-radius: 4px; }
+.sb-dots { 
+  background: rgba(255,255,255,.18); padding: 10px 16px; border-radius: 14px; border-bottom-left-radius: 4px;
+  display: flex; gap: 4px; align-items: center; align-self: flex-start;
+}
+.sb-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.6); }
+.support-robot-wrap {
+  flex: 1; display: flex; align-items: flex-end; justify-content: center;
+  margin: 8px -20px 0;
+  overflow: hidden;
+}
+.support-robot-wrap img {
+  width: 100%; max-width: 280px;
+  object-fit: contain; display: block;
+}
+.support-msg-btn {
+  background: var(--white); border-radius: 14px;
+  padding: 14px 18px; margin-top: 12px;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; border: none; width: 100%; text-align: left;
+  transition: opacity .15s;
+}
+.support-msg-btn:hover { opacity: .92; }
+.support-msg-txt { font-size: 15px; font-weight: 600; color: var(--text); }
+.support-msg-badge {
+  background: #e53935; color: var(--white);
+  font-size: 12px; font-weight: 700;
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════
+   SHARED CONTENT CARDS
+═══════════════════════════════════════ */
+
+/* Hero banner */
+.hero-banner {
+  background: linear-gradient(135deg, #0d47a1 0%, #1a6fcc 45%, #26c6da 100%);
+  border-radius: 24px;
+  padding: 32px 28px 70px; /* БОЛЬШЕ ВОЗДУХА */
+  min-height: 260px;       /* ВАЖНО — высота */
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  overflow: visible
+}
+.hero-banner::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 85% 40%, rgba(255,255,255,.1) 0%, transparent 55%);
+}
+.hero-txt { flex: 1; position: relative; z-index: 1; }
+.hero-title { font-size: 24px; font-weight: 800; color: var(--white); letter-spacing: -.4px; line-height: 1.2; margin-bottom: 6px; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,.78); margin-bottom: 18px; }
+.hero-cta {
+  background: rgba(255,255,255,.18); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,.3);
+  color: var(--white); font-size: 14px; font-weight: 600;
+  padding: 10px 20px; border-radius: 60px; cursor: pointer;
+  transition: background .2s;
+}
+.hero-cta:hover { background: rgba(255,255,255,.28); }
+.hero-img-wrap {
+  position: absolute;
+  right: 0px;
+  bottom: 0;
+  width: 240px;   /* больше контейнер */
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+.hero-img-wrap img {
+  width: 220px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 28px rgba(0,0,0,.25));
+}
+
+/* Products section */
+.products-wrap {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 22px;
+  margin-top: -40px; /* ВАЖНО: эффект наложения */
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 6px 24px rgba(0,0,0,.06);
+}
+.sec-title { font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 16px; letter-spacing: -.3px; }
+.products-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.product-card {
+  background: var(--gray-card); border-radius: 16px;
+  padding: 14px 12px 12px;
+  cursor: pointer; transition: transform .18s, box-shadow .18s;
+  text-decoration: none; display: block;
+  position: relative; overflow: hidden; min-height: 120px;
+}
+.product-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+.product-card:active { transform: scale(.97); }
+.pc-name { font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.2; margin-bottom: 6px; }
+.pc-badge {
+  display: inline-block;
+  background: rgba(0,180,180,.12); color: #007878;
+  font-size: 11px; font-weight: 600; border-radius: 6px;
+  padding: 2px 8px; margin-bottom: 4px;
+}
+.pc-badge.purple { background: rgba(124,77,255,.1); color: #7c4dff; }
+.pc-img { position: absolute; right: 6px; bottom: 6px; width: 126px; height: 126px; object-fit: contain; }
+.all-products-btn {
+  background: var(--gray-card); border-radius: 16px;
+  padding: 16px; text-align: center; cursor: pointer;
+  font-size: 15px; font-weight: 600; color: var(--text);
+  grid-column: 1 / -1; transition: background .15s; border: none; width: 100%;
+}
+.all-products-btn:hover { background: #ebedf0; }
+
+/* Специальные стили для карточки ВТБ Пай — поднят текст, "Новое" — сверху справа */
+.split-card {
+  background: linear-gradient(135deg, #e8f0fb 0%, #d6e7ff 100%);
+  border: 1.5px solid rgba(0,84,179,.15);
+  position: relative;
+  padding-top: 32px; /* даём место для бейджа справа */
+}
+.split-card .pc-name { 
+  font-size: 17px; 
+  font-weight: 800; 
+  color: var(--blue); 
+  margin-bottom: 8px;
+}
+.split-sub { 
+  font-size: 12px; 
+  color: rgba(0,84,179,.7);
+  font-weight: 500;
+  letter-spacing: -0.2px;
+}
+/* Бейдж "Новое" перенесён в правый верхний угол, над картинкой */
+.split-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--blue);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.3px;
+  z-index: 3;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+/* Убираем старый тег "Новое" если был внутри контента */
+.split-card .split-tag-old {
+  display: none;
+}
+/* Картинка Пайа — новая, с указанной ссылкой, расположена справа внизу */
+.split-card .split-img {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 2;
+}
+/* Текстовая часть поднята выше (за счёт меньшего отступа и компактности) */
+.split-text-block {
+  position: relative;
+  z-index: 2;
+  max-width: calc(100% - 80px);
+  margin-top: -16px;
+  margin-bottom: 4px;
+}
+
+/* Promo */
+.promo-card {
+  border-radius: 20px;
+  background: linear-gradient(135deg, #7c4dff 0%, #a020b8 60%, #b039c8 100%);
+  padding: 20px 16px 20px 20px;
+  display: flex; align-items: center; gap: 12px;
+  position: relative; overflow: hidden; cursor: pointer; min-height: 96px;
+}
+.promo-card::before { content: ''; position: absolute; top:-40px; right:-40px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.07); }
+.promo-txt { flex: 1; position: relative; z-index: 1; }
+.promo-title { font-size: 17px; font-weight: 800; color: var(--white); margin-bottom: 4px; }
+.promo-sub { font-size: 13px; color: rgba(255,255,255,.78); line-height: 1.4; }
+.promo-img {
+  position: absolute;
+  right: 0px;
+  bottom: 0x;
+  width: 130px;
+  height: 108px;
+  height: auto;
+  object-fit: contain;
+  z-index: 1;
+}
+
+/* Бонус за друга */
+.bonus-wrap { background: var(--white); border-radius: 20px; padding: 22px; }
+.bonus-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; margin: 0 -2px; padding: 2px; }
+.bonus-scroll::-webkit-scrollbar { display: none; }
+.bonus-card {
+  flex-shrink: 0; width: 160px; height: 190px;
+  border-radius: 16px; overflow: hidden;
+  cursor: pointer; transition: transform .18s; position: relative;
+}
+.bonus-card:hover { transform: translateY(-3px); }
+.bonus-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bonus-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.55) 0%, transparent 55%);
+  padding: 12px; display: flex; flex-direction: column; justify-content: flex-end;
+}
+.bonus-amt { font-size: 17px; font-weight: 900; color: var(--white); letter-spacing: -.3px; line-height: 1.1; }
+.bonus-desc { font-size: 11px; color: rgba(255,255,255,.88); margin-top: 3px; line-height: 1.3; }
+
+/* Для жизни */
+.life-wrap { background: var(--white); border-radius: 20px; padding: 22px; }
+.life-item {
+  display: flex; align-items: center; gap: 16px;
+  padding: 13px 0; border-bottom: 1px solid var(--gray-brd); cursor: pointer;
+}
+.life-item:last-child { border-bottom: none; }
+.life-item:hover .life-ttl { color: var(--blue); }
+.life-ico {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: var(--gray-bg);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.life-ttl { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 2px; transition: color .15s; }
+.life-sub { font-size: 13px; color: var(--gray-txt); }
+
+/* ═══════════════════════════════════════
+   MOBILE
+═══════════════════════════════════════ */
+.m-wrap { display: flex; flex-direction: column; min-height: 100svh; }
+
+.mob-title { font-size: 17px; font-weight: 600; color: var(--white); }
+.mob-btns { display: flex; gap: 8px; }
+.mob-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,.12); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.mob-content { 
+  flex: 1; 
+  padding-bottom: calc(72px + var(--safe-b));
+  /* overflow-y: auto; - УДАЛИТЬ */
+}
+
+/* Mobile bottom nav */
+.mob-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  z-index: 300; padding: 0 10px calc(8px + var(--safe-b));
+  pointer-events: none;
+  transition: transform .3s cubic-bezier(.4,0,.2,1);
+}
+.mob-nav.hidden { transform: translateY(calc(100% + 16px)); }
+.mob-nav-inner {
+  background: var(--nav-bg);
+  border-radius: 22px;
+  display: flex; align-items: center;
+  padding: 2px 4px;
+  pointer-events: all;
+  box-shadow: 0 -4px 24px rgba(0,0,0,.28);
+}
+.nav-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  padding: 9px 2px 7px;
+  font-size: 10px; font-weight: 500; color: rgba(255,255,255,.48);
+  border: none; background: none; cursor: pointer; text-decoration: none;
+  position: relative; transition: color .15s;
+}
+.nav-item.active { color: var(--white); }
+.nav-item svg { margin-bottom: 2px; }
+.nav-badge {
+  position: absolute; top: 7px; right: calc(50% - 18px);
+  background: #e53935; color: var(--white);
+  font-size: 9px; font-weight: 700;
+  width: 17px; height: 17px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .m-wrap { display: none; }
+  .d-wrap { display: flex; }
+}
+@media (max-width: 767px) {
+  .d-wrap { display: none; }
+  .m-wrap { display: flex; }
+}
+
+@media (max-width: 768px) {
+
+  .hero-banner {
+    padding: 20px 18px 50px;
+    min-height: 200px;
+  }
+
+  .hero-img-wrap {
+    width: 140px;
+    right: 6px;
+    bottom: 0;
+  }
+
+  .hero-img-wrap img {
+    width: 140px;
+  }
+
+  .hero-txt {
+    padding-right: 110px; /* уменьшаем отступ */
+  }
+  /* Мобильная версия Пай-карточки: бейдж и картинка подстраиваются */
+  .split-card .split-img {
+    width: 90px;
+    height: 90px;
+  }
+  .split-text-block {
+    max-width: calc(100% - 70px);
+  }
+}
+
+/* Fade-up anim */
+@keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+.fu { animation: fadeUp .38s ease both; }
+.fu:nth-child(1){animation-delay:.05s} .fu:nth-child(2){animation-delay:.10s}
+.fu:nth-child(3){animation-delay:.15s} .fu:nth-child(4){animation-delay:.20s}
+.fu:nth-child(5){animation-delay:.25s} .fu:nth-child(6){animation-delay:.30s}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     DESKTOP
+═══════════════════════════════════════ -->
+<div class="d-wrap">
+
+  <!-- HEADER -->
+  <header class="dh">
+    <div class="dh-left">
+      <a href="#" class="dh-logo">
+        <img src="https://h.vtb.ru/projects/vtbfl/files/MainLogo/MainLogoVTB.png" alt="ВТБ"
+          onerror="this.style.display='none'; document.querySelector('.dh-logo-svg').style.display='flex'">
+        <span class="dh-logo-svg">
+          <span class="dh-logo-svg-bars"><span></span><span></span><span></span></span>
+          <span class="dh-logo-svg-text">ВТБ</span>
+        </span>
+      </a>
+    </div>
+    <div class="dh-right">
+      <button class="dh-search-btn" title="Поиск">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="d-body">
+
+    <!-- ── LEFT SIDEBAR ── -->
+    <aside class="d-left">
+
+      <!-- User -->
+      <div class="sidebar-user">
+        <div class="s-avatar">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8a9ab5" stroke-width="1.6">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/>
+          </svg>
+        </div>
+        <div class="s-name">Клиент<br>Без_пая</div>
+      </div>
+
+      <!-- Nav -->
+      <nav class="sidebar-nav">
+        <a href="vtb-main-no_pai.html" class="snav-a">
+          <span class="snav-ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/>
+              <path d="M9 21V12h6v9"/>
+            </svg>
+          </span>
+          Главная
+        </a>
+        <a href="#" class="snav-a">
+          <span class="snav-ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M7 16l-4-4 4-4"/>
+              <path d="M17 8l4 4-4 4"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+            </svg>
+          </span>
+          Платежи
+        </a>
+        <a href="#" class="snav-a">
+          <span class="snav-ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </span>
+          История
+        </a>
+        <a href="#" class="snav-a">
+          <span class="snav-ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="9" y1="13" x2="15" y2="13"/>
+              <line x1="9" y1="17" x2="13" y2="17"/>
+            </svg>
+          </span>
+          Справки
+        </a>
+        <a href="#" class="snav-a active">
+          <span class="snav-ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+          </span>
+          Продукты
+        </a>
+      </nav>
+
+      <!-- New product button -->
+      <button class="sidebar-new">
+        <span class="s-star-ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a9ab5" stroke-width="1.8">
+            <path d="M12 2l1.8 5.5H19l-4.6 3.3 1.8 5.5L12 13l-4.2 3.3 1.8-5.5L5 7.5h5.2L12 2z"/>
+          </svg>
+        </span>
+        Открыть новый продукт
+      </button>
+
+    </aside>
+
+    <!-- ── CENTER ── -->
+    <main class="d-center">
+
+      <!-- Hero -->
+      <div class="hero-banner fu">
+        <div class="hero-txt">
+          <div class="hero-title">+ 1,5% по<br>ВТБ-Счету</div>
+          <div class="hero-sub">Накопления станут выгоднее</div>
+          <button class="hero-cta">Как получить?</button>
+        </div>
+        <div class="hero-img-wrap">
+          <img src="https://h.vtb.ru/projects/dam/files/-1840601660_BB.png" alt="" onerror="this.style.opacity='0'">
+        </div>
+        <div class="banner-dots" style="position:absolute; bottom:16px; left:0; right:0; display:flex; justify-content:center; gap:8px;">
+          <div class="bdot active" style="width:6px;height:6px;background:white;border-radius:10px;"></div>
+          <div class="bdot" style="width:6px;height:6px;background:rgba(255,255,255,0.5);border-radius:10px;"></div>
+        </div>
+      </div>
+
+      <!-- Products -->
+      <div class="products-wrap fu">
+        <div class="sec-title">Продукты</div>
+        <div class="products-grid">
+
+          <!-- ★★★ ОБНОВЛЕННАЯ КАРТОЧКА ВТБ Пай ★★★ -->
+          <a class="product-card split-card" href="vtb-pai-no_pai.html">
+            <!-- Бейдж "Новое" в правом верхнем углу (над картинкой) -->
+            <div class="split-badge">Новое</div>
+            <!-- Текстовый блок поднят выше за счёт отступов -->
+            <div class="split-text-block">
+              <div class="pc-name">ВТБ Пай</div>
+              <div class="split-sub">Оплата частями</div>
+            </div>
+            <!-- Новая картинка согласно вашему запросу -->
+            <img class="split-img" src="https://h.vtb.ru/projects/dam/files/FAMILY_schet_399x408_umnaya_lenta_ib.png" alt="ВТБ Пай"
+                 onerror="this.src='https://h.vtb.ru/projects/dam/files/FAMILY_schet_399x408_umnaya_lenta_ib.png'">
+          </a>
+
+          <div class="product-card">
+            <div class="pc-name">Накопить</div>
+            <div class="pc-badge">до 19%</div>
+            <img class="pc-img" src="https://h.vtb.ru/projects/dam/files/-1588845320_nakoplenia.png" alt="" onerror="this.style.display='none'">
+          </div>
+
+          <div class="product-card">
+            <div class="pc-name">Взять кредит</div>
+            <img class="pc-img" src="https://h.vtb.ru/projects/dam/files/525728634_credits.png" alt="" onerror="this.style.display='none'">
+          </div>
+
+          <div class="product-card">
+            <div class="pc-name">Выпустить карту</div>
+            <img class="pc-img" src="https://h.vtb.ru/projects/dam/files/-785254425_cards.png" alt="" onerror="this.style.display='none'">
+          </div>
+
+          <div class="product-card">
+            <div class="pc-name">Инвестировать</div>
+            <div class="pc-badge purple">до 40%</div>
+            <img class="pc-img" src="https://h.vtb.ru/projects/dam/files/2064450893_investicii.png" alt="" onerror="this.style.display='none'">
+          </div>
+
+          <div class="product-card">
+            <div class="pc-name">Купить страховку</div>
+            <img class="pc-img" src="https://h.vtb.ru/projects/dam/files/23628147_srahovanie.png" alt="" onerror="this.style.display='none'">
+          </div>
+
+          <button class="all-products-btn">Все продукты</button>
+        </div>
+      </div>
+
+      <!-- Скидки и кешбэк -->
+      <div class="promo-card fu">
+        <div class="promo-txt">
+          <div class="promo-title">Скидки и кешбэк</div>
+          <div class="promo-sub">Более 100 предложений<br>от партнёров</div>
+        </div>
+        <img class="promo-img" src="https://h.vtb.ru/projects/dam/files/-1961301892_Contextline_img.png" alt="" onerror="this.style.display='none'">
+      </div>
+
+      <!-- Бонус за друга -->
+      <div class="bonus-wrap fu">
+        <div class="sec-title">Бонус за друга</div>
+        <div class="bonus-scroll">
+          <div class="bonus-card">
+            <img src="https://h.vtb.ru/projects/dam/files/-832859617_2026947674_priglasi_debetovka_stories.png" alt="">
+            <div class="bonus-overlay">
+              <div class="bonus-amt">1 000 ₽</div>
+              <div class="bonus-desc">За рекомендацию дебетовой карты</div>
+            </div>
+          </div>
+          <div class="bonus-card">
+            <img src="https://h.vtb.ru/projects/dam/files/1454811083_priglasi_privilegie.png" alt="">
+            <div class="bonus-overlay">
+              <div class="bonus-amt">7 000 ₽</div>
+              <div class="bonus-desc">За рекомендацию пакета услуг «Привилегия»</div>
+            </div>
+          </div>
+          <div class="bonus-card">
+            <img src="https://h.vtb.ru/projects/dam/files/2112496343_priglasi_zarplata.png" alt="">
+            <div class="bonus-overlay">
+              <div class="bonus-amt">До 2 000 ₽</div>
+              <div class="bonus-desc">За рекомендацию перевести зарплату в ВТБ</div>
+            </div>
+          </div>
+          <div class="bonus-card">
+            <img src="https://h.vtb.ru/projects/dam/files/1127876121_priglasi_pensia.png" alt="">
+            <div class="bonus-overlay">
+              <div class="bonus-amt">1 000 ₽</div>
+              <div class="bonus-desc">За рекомендацию перевести пенсию в ВТБ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Для жизни -->
+      <div class="life-wrap fu">
+        <div class="sec-title">Для жизни</div>
+        <div class="life-item">
+          <div class="life-ico">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0054b3" stroke-width="1.8">
+              <path d="M22 16.5A9.77 9.77 0 0 1 12 22 10 10 0 1 1 22 12c0 1.5-.34 3-.77 4.5z"/>
+              <path d="M12 8v4l3 3"/>
+            </svg>
+          </div>
+          <div>
+            <div class="life-ttl">Путешествия с выгодой</div>
+            <div class="life-sub">Бронируйте билеты и жильё с кешбэком до 10%</div>
+          </div>
+        </div>
+        <div class="life-item">
+          <div class="life-ico">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0054b3" stroke-width="1.8">
+              <rect x="5" y="2" width="14" height="20" rx="3"/>
+              <line x1="12" y1="18" x2="12" y2="18" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="life-ttl">Покупайте технику</div>
+            <div class="life-sub">Кешбэк до 30%</div>
+          </div>
+        </div>
+        <div class="life-item">
+          <div class="life-ico">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0054b3" stroke-width="1.8">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <path d="M8 21h8M12 17v4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="life-ttl">Оплачивайте онлайн-игры</div>
+            <div class="life-sub">Кешбэк до 30%</div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ── RIGHT PANEL ── -->
+    <aside class="d-right">
+      <div class="support-card fu">
+        <video class="support-video" src="https://s.vtb.ru/mf/mf_1488_aside/0.1.2/static/media/mass3.361326d7.mp4"
+          autoplay loop muted playsinline poster="">
+        </video>
+        <div class="support-video-fallback"></div>
+        <div class="support-inner">
+          <div class="support-title">Поддержка 24/7</div>
+          <div class="support-sub">Помощник ВТБ мгновенно ответит на ваши вопросы.</div>
+          <div class="support-bubbles">
+            <div class="sb sb-in">Привет! Чем могу помочь?</div>
+            <div class="sb sb-out">Как оформить Пай?</div>
+            <div class="sb-dots">
+              <div class="sb-dot"></div>
+              <div class="sb-dot" style="opacity:.45"></div>
+              <div class="sb-dot" style="opacity:.25"></div>
+            </div>
+          </div>
+          <div class="support-robot-wrap">
+            <img src="https://s.vtb.ru/mf/mf_1488_aside/0.1.2/static/media/robot.cfd430f8.png" alt="Помощник ВТБ"
+              onerror="this.style.display='none'">
+          </div>
+          <button class="support-msg-btn">
+            <span class="support-msg-txt">Новое сообщение</span>
+            <span class="support-msg-badge">6</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+  </div><!-- /.d-body -->
+</div><!-- /.d-wrap -->
+
+
+<!-- ═══════════════════════════════════════
+     MOBILE (упрощённая версия)
+═══════════════════════════════════════ -->
+<div class="m-wrap">
+  <div class="mob-content" id="mob-scroll">
+    <div style="background:linear-gradient(155deg,#0d3a8e 0%,#1a72cc 45%,#26c6da 100%);padding:14px 14px 28px">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:10px">
+        <button style="background:none;border:none;cursor:pointer;padding:4px">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+      <div class="hero-banner" style="border-radius:16px;margin:0;min-height:166px">
+        <div class="hero-txt">
+          <div class="hero-title" style="font-size:20px">+ 1,5% по<br>ВТБ-Счету</div>
+          <div class="hero-sub" style="font-size:13px;margin-bottom:14px">Накопления станут выгоднее</div>
+          <button class="hero-cta" style="font-size:13px;padding:9px 16px">Как получить?</button>
+        </div>
+        <div class="hero-img-wrap" style="width:120px">
+          <img src="https://h.vtb.ru/projects/dam/files/-1840601660_BB.png" alt="" style="width:120px;height:120px">
+        </div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:24px 24px 0 0;margin-top:-16px;padding-top:4px">
+      <div style="padding:16px">
+        <div class="sec-title">Продукты</div>
+        <div class="products-grid" style="grid-template-columns:1fr 1fr">
+          <!-- Мобильная версия Пай-карточки -->
+          <a class="product-card split-card" href="vtb-pai-no_pai.html" style="text-decoration:none; padding-top:32px;">
+            <div class="split-badge">Новое</div>
+            <div class="split-text-block">
+              <div class="pc-name">ВТБ Пай</div>
+              <div class="split-sub">Оплата частями</div>
+            </div>
+            <img class="split-img" src="https://h.vtb.ru/projects/dam/files/FAMILY_schet_399x408_umnaya_lenta_ib.png" alt="">
+          </a>
+          <div class="product-card"><div class="pc-name">Накопить</div><div class="pc-badge">до 19%</div><img class="pc-img" src="https://h.vtb.ru/projects/dam/files/-1588845320_nakoplenia.png" alt=""></div>
+          <div class="product-card"><div class="pc-name">Взять кредит</div><img class="pc-img" src="https://h.vtb.ru/projects/dam/files/525728634_credits.png" alt=""></div>
+          <div class="product-card"><div class="pc-name">Выпустить карту</div><img class="pc-img" src="https://h.vtb.ru/projects/dam/files/-785254425_cards.png" alt=""></div>
+          <div class="product-card"><div class="pc-name">Инвестировать</div><div class="pc-badge purple">до 40%</div><img class="pc-img" src="https://h.vtb.ru/projects/dam/files/2064450893_investicii.png" alt=""></div>
+          <div class="product-card"><div class="pc-name">Купить страховку</div><img class="pc-img" src="https://h.vtb.ru/projects/dam/files/23628147_srahovanie.png" alt=""></div>
+          <button class="all-products-btn">Все продукты</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="mob-nav" id="mob-nav">
+    <div class="mob-nav-inner">
+      <a href="vtb-main-no_pai.html" class="nav-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>Главная</a>
+      <a href="#" class="nav-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 16l-4-4 4-4"/><path d="M17 8l4 4-4 4"/><line x1="3" y1="12" x2="21" y2="12"/></svg>Платежи</a>
+      <a href="#" class="nav-item active"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>Продукты</a>
+      <a href="#" class="nav-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>История</a>
+      <a href="#" class="nav-item" style="position:relative"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="nav-badge">6</span>Чат</a>
+    </div>
+  </nav>
+</div>
+
+<script>
+// Простейший скрипт для скрытия меню при скролле
+(function() {
+  const nav = document.getElementById('mob-nav');
+  if (!nav) return;
+  
+  let lastScroll = 0;
+  
+  window.addEventListener('scroll', function() {
+    const currentScroll = window.pageYOffset;
+    
+    if (currentScroll > lastScroll && currentScroll > 50) {
+      // Скролл вниз - скрываем
+      nav.classList.add('hidden');
+    } else if (currentScroll < lastScroll) {
+      // Скролл вверх - показываем
+      nav.classList.remove('hidden');
+    }
+    
+    lastScroll = currentScroll;
+  });
+})();
+</script>
+</body>
+</html>

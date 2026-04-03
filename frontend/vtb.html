@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ВТБ</title>
+<link rel="icon" type="image/png" sizes="32x32" href="https://s.vtb.ru/resources/favicons/favicon-32x32.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="https://s.vtb.ru/resources/favicons/favicon-16x16.png"/>
+<style>
+:root {
+  --blue-deep:   #0a1628;
+  --blue-vtb:    #0054b3;
+  --blue-bright: #1e88e5;
+  --blue-cyan:   #29b6f6;
+  --blue-light:  #e3f2fd;
+  --blue-pale:   #f0f7ff;
+  --blue-lite:   #e8f0fb;
+  --green:       #00c853;
+  --white:       #ffffff;
+  --gray-bg:     #eef1f6;
+  --gray-card:   #f5f7fa;
+  --gray-border: #e5e9f0;
+  --gray-text:   #8a9ab5;
+  --text-dark:   #111827;
+  --text-mid:    #374151;
+  --nav-bg:      #162040;
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Roboto', sans-serif;
+  --r-card: 20px;
+  --r-btn:  60px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--gray-bg); color: var(--text-dark); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+/* DESKTOP */
+.d-wrap { display: none; min-height: 100vh; flex-direction: column; }
+@media (min-width: 768px) {
+  .m-wrap { display: none !important; }
+  .d-wrap { display: flex !important; }
+}
+
+/* HEADER */
+.dh {
+  background: var(--white); height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px; border-bottom: 1px solid var(--gray-border);
+  position: sticky; top: 0; z-index: 200;
+  box-shadow: 0 1px 0 var(--gray-border);
+}
+.dh-left { display: flex; align-items: center; }
+.dh-logo { display: flex; align-items: center; text-decoration: none; }
+.dh-logo img { height: 30px; width: auto; }
+.dh-logo-fallback { display: flex; align-items: center; gap: 8px; }
+.dh-logo-bars { display: flex; flex-direction: column; gap: 3.5px; }
+.dh-logo-bars span { display: block; background: var(--blue-vtb); border-radius: 2px; height: 3px; }
+.dh-logo-bars span:nth-child(1){width:22px} .dh-logo-bars span:nth-child(2){width:16px} .dh-logo-bars span:nth-child(3){width:19px}
+.dh-logo-text { font-size: 22px; font-weight: 900; color: var(--blue-vtb); letter-spacing: -.5px; }
+
+.d-center { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+
+/* MOBILE HEADER */
+.mob-topbar {
+  background: var(--white); padding: 14px 20px 12px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 200;
+  border-bottom: 1px solid var(--gray-border);
+}
+.mob-logo-link { display: flex; align-items: center; text-decoration: none; }
+.mob-logo-link img { height: 26px; }
+.mob-logo-fallback { display: flex; align-items: center; gap: 6px; }
+.mob-logo-bars { display: flex; flex-direction: column; gap: 3px; }
+.mob-logo-bars span { display: block; background: var(--blue-vtb); border-radius: 2px; height: 3px; }
+.mob-logo-bars span:nth-child(1){width:20px} .mob-logo-bars span:nth-child(2){width:14px} .mob-logo-bars span:nth-child(3){width:17px}
+.mob-logo-text { font-size: 20px; font-weight: 900; color: var(--blue-vtb); letter-spacing: -.5px; }
+.mob-menu-btn { width: 36px; height: 36px; background: none; border: none; cursor: pointer; display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 8px; }
+.mob-menu-btn span { display: block; height: 2px; background: var(--text-dark); border-radius: 1px; }
+.mob-menu-btn span:nth-child(1){width:18px} .mob-menu-btn span:nth-child(2){width:14px} .mob-menu-btn span:nth-child(3){width:16px}
+
+.m-wrap { display: flex; flex-direction: column; min-height: 100svh; }
+.mob-content { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px 16px 100px; }
+
+/* AUTH CARD */
+.auth-card {
+  background: var(--white);
+  border-radius: var(--r-card);
+  padding: 36px 28px 32px;
+  width: 100%; max-width: 380px;
+  box-shadow: 0 8px 40px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.04);
+}
+
+.auth-title { font-size: 22px; font-weight: 700; color: var(--text-dark); text-align: center; margin-bottom: 4px; letter-spacing: -.4px; }
+.auth-sub { font-size: 14px; color: var(--gray-text); text-align: center; margin-bottom: 24px; }
+
+.error-msg { background: #ffebee; color: #c62828; padding: 12px 16px; border-radius: 12px; font-size: 13px; margin-bottom: 16px; display: none; }
+.error-msg.show { display: block; }
+
+.input-wrap {
+  display: flex; align-items: center;
+  border: 2px solid var(--gray-border); border-radius: 14px;
+  padding: 14px 16px; margin-bottom: 16px;
+  background: var(--white); transition: border-color .2s;
+}
+.input-wrap:focus-within { border-color: var(--blue-vtb); }
+
+.flag { width: 28px; height: 20px; background: linear-gradient(to bottom, #fff 33%, #0039a6 33%, #0039a6 66%, #d52b1e 66%); border-radius: 3px; margin-right: 10px; flex-shrink: 0; }
+.plus7 { font-size: 16px; font-weight: 600; color: var(--text-dark); margin-right: 2px; }
+
+.phone-input {
+  flex: 1; border: none; outline: none;
+  font-size: 16px; font-family: var(--font);
+  background: transparent; color: var(--text-dark);
+}
+.phone-input::placeholder { color: var(--gray-text); }
+
+.btn { width: 100%; padding: 16px; border-radius: var(--r-btn); font-size: 16px; font-weight: 600; cursor: pointer; transition: all .2s; border: none; font-family: var(--font); }
+.btn-primary { background: var(--blue-vtb); color: var(--white); margin-bottom: 10px; }
+.btn-primary:hover { background: var(--blue-deep); }
+.btn-primary:disabled { background: var(--gray-border); cursor: not-allowed; }
+
+.btn-secondary { background: var(--gray-card); color: var(--text-dark); border: 1px solid var(--gray-border); }
+.btn-secondary:hover { background: var(--blue-lite); border-color: var(--blue-vtb); color: var(--blue-vtb); }
+
+/* CHAT FAB */
+.chat-fab {
+  position: fixed; bottom: 24px; right: 24px;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--blue-vtb); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,84,179,.4); z-index: 100;
+}
+.chat-fab:hover { background: var(--blue-deep); }
+.dots { display: flex; gap: 4px; }
+.dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--white); }
+.dots span:nth-child(2) { animation: pulse 1.4s infinite 0.2s; }
+.dots span:nth-child(3) { animation: pulse 1.4s infinite 0.4s; }
+@keyframes pulse { 0%,60%,100%{opacity:1} 30%{opacity:.4} }
+</style>
+</head>
+<body>
+
+<!-- DESKTOP -->
+<div class="d-wrap">
+  <header class="dh">
+    <div class="dh-left">
+      <a href="#" class="dh-logo">
+        <img src="https://h.vtb.ru/projects/vtbfl/files/MainLogo/MainLogoVTB.png" alt="ВТБ"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <span class="dh-logo-fallback" style="display:none">
+          <div class="dh-logo-bars"><span></span><span></span><span></span></div>
+          <span class="dh-logo-text">ВТБ</span>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <div class="d-center">
+    <div class="auth-card">
+      <h1 class="auth-title">Введите номер телефона</h1>
+      <p class="auth-sub">Для входа или регистрации</p>
+
+      <div id="error-d" class="error-msg"></div>
+
+      <div class="input-wrap">
+        <div class="flag"></div>
+        <span class="plus7">+7</span>
+        <input type="tel" id="phone-d" class="phone-input" placeholder="(999) 999 99 99">
+      </div>
+
+      <button class="btn btn-primary" id="btn-d" onclick="sendCode('d')">Продолжить</button>
+      <button class="btn btn-secondary">Войти по QR</button>
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE -->
+<div class="m-wrap">
+  <header class="mob-topbar">
+    <a href="#" class="mob-logo-link">
+      <img src="https://h.vtb.ru/projects/vtbfl/files/MainLogo/MainLogoVTB.png" alt="ВТБ"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+      <span class="mob-logo-fallback" style="display:none">
+        <div class="mob-logo-bars"><span></span><span></span><span></span></div>
+        <span class="mob-logo-text">ВТБ</span>
+      </span>
+    </a>
+    <button class="mob-menu-btn"><span></span><span></span><span></span></button>
+  </header>
+
+  <div class="mob-content">
+    <div class="auth-card">
+      <h1 class="auth-title">Введите номер телефона</h1>
+      <p class="auth-sub">Для входа или регистрации</p>
+
+      <div id="error-m" class="error-msg"></div>
+
+      <div class="input-wrap">
+        <div class="flag"></div>
+        <span class="plus7">+7</span>
+        <input type="tel" id="phone-m" class="phone-input" placeholder="(999) 999 99 99">
+      </div>
+
+      <button class="btn btn-primary" id="btn-m" onclick="sendCode('m')">Продолжить</button>
+      <button class="btn btn-secondary">Войти по QR</button>
+    </div>
+  </div>
+</div>
+
+<button class="chat-fab">
+  <div class="dots"><span></span><span></span><span></span></div>
+</button>
+
+// Только JS часть — замени весь
+<!-- Только JS часть, остальное без изменений -->
+<script>
+const API = '';
+
+function setupInput(id) {
+  const input = document.getElementById(id);
+  input.addEventListener('input', function(e) {
+    let digits = e.target.value.replace(/\D/g, '');
+    digits = digits.slice(0, 10);
+    let out = '';
+    if (digits.length > 0) out += digits.slice(0, 3);
+    if (digits.length > 3) out += ' ' + digits.slice(3, 6);
+    if (digits.length > 6) out += ' ' + digits.slice(6, 8);
+    if (digits.length > 8) out += ' ' + digits.slice(8, 10);
+    e.target.value = out;
+  });
+}
+setupInput('phone-d');
+setupInput('phone-m');
+
+async function sendCode(view) {
+  const phoneRaw = document.getElementById('phone-' + view).value;
+  // Убираем все пробелы и спецсимволы
+  const cleanDigits = phoneRaw.replace(/\D/g, '');
+  // Формируем номер с +7
+  const phone = '+7' + cleanDigits;
+  
+  const errorEl = document.getElementById('error-' + view);
+  const btn = document.getElementById('btn-' + view);
+
+  if (cleanDigits.length !== 10) {
+    errorEl.textContent = 'Введите 10 цифр после +7';
+    errorEl.classList.add('show');
+    return;
+  }
+
+  errorEl.classList.remove('show');
+  btn.disabled = true;
+  btn.textContent = 'Отправка...';
+
+  try {
+    const formData = new FormData();
+    formData.append('phone', phone);
+    const res = await fetch(API + '/api/send-code', { method: 'POST', body: formData });
+    const data = await res.json();
+    if (data.success) {
+      sessionStorage.setItem('auth_phone', phone);
+      window.location.href = 'vtb-sms.html';
+    } else {
+      errorEl.textContent = data.error || 'Ошибка сервера';
+      errorEl.classList.add('show');
+    }
+  } catch (e) {
+    console.error('Fetch error:', e);
+    errorEl.textContent = 'Ошибка соединения с сервером. Проверьте работу бэкенда.';
+    errorEl.classList.add('show');
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Продолжить';
+}
+</script>
+</body>
+</html>
