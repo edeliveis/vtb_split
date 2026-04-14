@@ -1,2 +1,17 @@
 # vtb_split
-A prototype of the VTB Split service, which allows you to purchase goods in installments without interest.
+
+VTB Split prototype with frontend pages and FastAPI backend API.
+
+## Local run
+
+1. Create and activate a virtual environment.
+2. Install dependencies:
+   `pip install -r requirements.txt`
+3. Start API:
+   `uvicorn app:app --host 0.0.0.0 --port 8000`
+
+## API
+
+- `GET /api/status` - health endpoint.
+- `POST /api/send-code` - create or update SMS code for phone.
+- `POST /api/verify-code` - check SMS code and return user status.
