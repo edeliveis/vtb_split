@@ -15,3 +15,9 @@ VTB Split prototype with frontend pages and FastAPI backend API.
 - `GET /api/status` - health endpoint.
 - `POST /api/send-code` - create or update SMS code for phone.
 - `POST /api/verify-code` - check SMS code and return user status.
+
+## Nginx layout
+
+- Frontend static files are stored in `frontend/`.
+- Nginx config is stored in `nginx/nginx.conf`.
+- Requests to `/api/` are proxied from Nginx to FastAPI (`api:8000`).
