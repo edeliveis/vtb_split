@@ -21,3 +21,15 @@ VTB Split prototype with frontend pages and FastAPI backend API.
 - Frontend static files are stored in `frontend/`.
 - Nginx config is stored in `nginx/nginx.conf`.
 - Requests to `/api/` are proxied from Nginx to FastAPI (`api:8000`).
+
+## Docker compose
+
+1. Copy `.env.example` to `.env` and set values.
+2. Start services:
+   `docker compose up -d --build`
+3. Open `http://localhost`.
+
+Services:
+- `nginx` - serves frontend and proxies `/api/`.
+- `api` - FastAPI backend.
+- `mysql` - database with bootstrap table from `mysql/init.sql`.
