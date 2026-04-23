@@ -36,6 +36,7 @@ def get_db():
         print(f"DB error: {exc}")
         return None
 
+
 app = FastAPI()
 
 app.add_middleware(

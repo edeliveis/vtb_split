@@ -6,9 +6,9 @@ VTB Split prototype with frontend pages and FastAPI backend API.
 
 1. Create and activate a virtual environment.
 2. Install dependencies:
-   `pip install -r requirements.txt`
-3. Start API:
-   `uvicorn app:app --host 0.0.0.0 --port 8000`
+   `pip install -r auth/requirements.txt`
+3. Start auth microservice:
+   `uvicorn auth.app:app --host 0.0.0.0 --port 8000`
 
 ## API
 
@@ -31,5 +31,5 @@ VTB Split prototype with frontend pages and FastAPI backend API.
 
 Services:
 - `nginx` - serves frontend and proxies `/api/`.
-- `api` - FastAPI backend.
+- `api` - FastAPI auth microservice from `auth/app.py`.
 - `mysql` - database with bootstrap table from `mysql/init.sql`.
