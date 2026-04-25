@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ВТБ Сплит</title>
+<style>
+:root {
+  --blue-deep:   #0a1628;
+  --blue-vtb:    #0054b3;
+  --blue-bright: #1e88e5;
+  --blue-cyan:   #29b6f6;
+  --blue-light:  #e3f2fd;
+  --blue-pale:   #f0f7ff;
+  --green:       #00c853;
+  --white:       #ffffff;
+  --gray-card:   #f5f7fa;
+  --gray-border: #e8ecf0;
+  --gray-text:   #8a9ab5;
+  --text-dark:   #111827;
+  --text-mid:    #374151;
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Roboto', sans-serif;
+  --r-card: 20px;
+  --r-btn:  60px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{font-family:var(--font);background:#e8eef6;color:var(--text-dark);-webkit-font-smoothing:antialiased}
+
+/* ══ DESKTOP HEADER ══ */
+.dh{
+  display:none;background:var(--white);
+  border-bottom:1px solid var(--gray-border);
+  padding:0 48px;height:64px;
+  align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:200;
+  box-shadow:0 2px 16px rgba(0,0,0,.05);
+}
+.dh-logo{display:flex;align-items:center;text-decoration:none}
+.dh-logo img{height:32px;width:auto}
+.dh-nav{display:flex;gap:28px}
+.dh-nav a{text-decoration:none;font-size:14px;font-weight:500;color:var(--text-mid);opacity:.75;transition:opacity .2s}
+.dh-nav a:hover{opacity:1}
+.dh-btn{background:var(--blue-vtb);color:var(--white);border:none;border-radius:60px;padding:10px 24px;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s}
+.dh-btn:hover{background:#003d8a}
+
+/* ══ APP SHELL ══ */
+.shell{
+  max-width:430px;margin:0 auto;
+  background:var(--white);
+  min-height:100svh;
+  display:flex;flex-direction:column;
+  position:relative;overflow-x:hidden;
+}
+
+/* ══ APP HEADER mobile ══ */
+.app-hdr {
+  background: #ffffff;
+  padding: 16px 20px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #eaecef;
+}
+.vtb-online-btn {
+  display: flex; align-items: center; gap: 7px;
+  border: 2px solid #0054b3; border-radius: 50px;
+  padding: 8px 16px; color: #0054b3;
+  font-size: 13px; font-weight: 600;
+  text-decoration: none; background: transparent;
+  letter-spacing: .3px; white-space: nowrap;
+}
+.btn-icon {
+  width: 17px; height: 17px;
+  border: 1.8px solid #0054b3; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ══ HERO ══ */
+.hero{
+  background:linear-gradient(160deg,#0a1628 0%,#0d3b8c 28%,#1565c0 54%,#1e88e5 74%,#29b6f6 90%,#4dd0e1 100%);
+  padding:20px 20px 36px;position:relative;overflow:hidden;
+}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(100,181,246,.22) 0%,transparent 70%)}
+.hero::after {content:'';position:absolute;bottom:-40px;left:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(38,198,218,.18) 0%,transparent 70%)}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.14);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.2);border-radius:20px;
+  padding:5px 12px;font-size:12px;font-weight:600;color:var(--white);
+  margin-bottom:16px;letter-spacing:.3px;
+}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green)}
+
+.hero-product{display:flex;align-items:center;gap:16px;margin-bottom:20px;position:relative;z-index:1}
+.hero-img{
+  width:96px;height:96px;flex-shrink:0;
+  border-radius:18px;overflow:hidden;
+  background:rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-img img{width:100%;height:100%;object-fit:contain}
+.hero-eyebrow{font-size:12px;color:rgba(255,255,255,.65);margin-bottom:3px}
+.hero-name{font-size:22px;font-weight:800;color:var(--white);letter-spacing:-.5px;line-height:1.1;margin-bottom:4px}
+.hero-sub{font-size:12px;color:rgba(255,255,255,.55);margin-bottom:8px}
+.hero-price{font-size:26px;font-weight:900;color:var(--white);letter-spacing:-1px}
+.hero-pnote{font-size:11px;color:rgba(255,255,255,.5);margin-top:1px}
+
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.chip{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.12);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.18);border-radius:12px;
+  padding:7px 13px;font-size:12px;font-weight:500;color:var(--white);
+  cursor:pointer;transition:background .2s;
+}
+.chip:hover{background:rgba(255,255,255,.2)}
+
+/* ══ SHEET ══ */
+.sheet{
+  background:var(--white);border-radius:24px 24px 0 0;
+  margin-top:-16px;flex:1;position:relative;z-index:2;
+  padding-bottom:calc(110px + var(--safe-b));
+}
+.sheet-handle{width:36px;height:4px;background:var(--gray-border);border-radius:2px;margin:12px auto 20px}
+
+/* ══ SECTION ══ */
+.sec{padding:0 16px 22px}
+.sec-title{font-size:18px;font-weight:800;color:var(--text-dark);letter-spacing:-.4px;margin-bottom:14px}
+.sec-title span{color:var(--blue-vtb)}
+
+/* ══ PLAN CARDS ══ */
+.plans-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.plan-card{
+  border:2px solid var(--gray-border);border-radius:var(--r-card);
+  padding:14px 8px 12px;cursor:pointer;text-align:center;position:relative;
+  background:var(--white);transition:all .25s cubic-bezier(.4,0,.2,1);
+}
+.plan-card.active{border-color:var(--blue-vtb);background:var(--blue-pale);box-shadow:0 0 0 4px rgba(0,84,179,.08),0 4px 16px rgba(0,84,179,.12)}
+.plan-card:hover:not(.active){border-color:#90caf9;box-shadow:0 2px 12px rgba(0,84,179,.08)}
+.plan-pop{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--blue-vtb);color:var(--white);font-size:9px;font-weight:700;border-radius:20px;padding:2px 8px;white-space:nowrap}
+.plan-num{font-size:30px;font-weight:900;color:var(--blue-vtb);line-height:1;letter-spacing:-1px}
+.plan-unit{font-size:10px;color:var(--gray-text);margin-bottom:8px}
+.plan-price{font-size:13px;font-weight:700;color:var(--text-dark);line-height:1.2}
+.plan-mo{font-size:10px;color:var(--gray-text);margin-top:2px}
+/* ── plain gray tag, no colour ── */
+.plan-tag{
+  font-size:9px;font-weight:500;color:var(--gray-text);
+  margin-top:5px;display:block;
+}
+.plan-tick{width:20px;height:20px;border-radius:50%;background:var(--blue-vtb);margin:8px auto 0;display:none;align-items:center;justify-content:center}
+.plan-card.active .plan-tick{display:flex}
+
+/* ══ PROGRESS + LABEL (Yandex-style) ══ */
+.prog-row-wrap{
+  margin-bottom:14px;
+}
+.prog-bars{display:flex;gap:4px;margin-bottom:6px}
+.pb{flex:1;height:5px;border-radius:3px;background:var(--gray-border)}
+.pb.filled{background:var(--blue-vtb)}
+
+.prog-label-row{
+  display:flex;align-items:center;gap:0;
+  font-size:11px;
+  white-space:nowrap;overflow:hidden;
+}
+.prog-today{
+  color:var(--blue-vtb);font-weight:600;
+  margin-right:8px;flex-shrink:0;
+}
+.prog-rest{color:var(--gray-text)}
+
+/* ══ SCHEDULE ══ */
+.sch-wrap{background:linear-gradient(135deg,#e8f4fd 0%,#dceefb 100%);border-radius:var(--r-card);padding:16px;border:1px solid rgba(0,84,179,.1)}
+.sch-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sch-lbl{font-size:12px;font-weight:600;color:var(--blue-vtb)}
+.sch-ttl{font-size:11px;color:var(--gray-text);background:var(--white);border-radius:20px;padding:3px 10px}
+.sch-today{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px dashed rgba(0,84,179,.15);margin-bottom:4px}
+.sch-tl{display:flex;align-items:center;gap:10px}
+.dot-green{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(0,200,83,.2)}
+.dot-blue{width:8px;height:8px;border-radius:50%;background:var(--blue-vtb);flex-shrink:0}
+.sch-today-name{font-size:14px;font-weight:600;color:var(--text-dark)}
+.sch-today-sub{font-size:11px;color:var(--gray-text)}
+.sch-today-amt{font-size:18px;font-weight:900;color:var(--green)}
+.sch-list{display:flex;flex-direction:column}
+.sch-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(0,84,179,.07)}
+.sch-item:last-child{border-bottom:none}
+.sch-date{font-size:13px;color:var(--text-mid);flex:1}
+.sch-rate-tag{font-size:9px;color:var(--gray-text);margin-left:4px}
+.sch-amt{font-size:14px;font-weight:700;color:var(--text-dark)}
+.sch-more{text-align:center;padding:10px 0 0;font-size:12px;color:var(--blue-vtb);font-weight:500}
+
+/* ══ CASHBACK ══ */
+.cashback-card{
+  background:linear-gradient(135deg,#0054b3 0%,#1976d2 55%,#0091ea 100%);
+  border-radius:var(--r-card);padding:18px;display:flex;gap:14px;align-items:center;
+  position:relative;overflow:hidden;
+}
+.cashback-card::before{content:'';position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.cb-bills{width:64px;height:56px;flex-shrink:0;position:relative;z-index:1}
+.cb-text{flex:1;position:relative;z-index:1}
+.cb-sub{font-size:12px;color:rgba(255,255,255,.7);margin-bottom:4px}
+.cb-amt{font-size:26px;font-weight:900;color:var(--white);letter-spacing:-1px;line-height:1}
+.cb-desc{font-size:11px;color:rgba(255,255,255,.6);margin-top:4px;line-height:1.4}
+
+/* ══ GUARANTEES ══ */
+.g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g-card{background:var(--gray-card);border-radius:var(--r-card);padding:14px 10px;text-align:center}
+.g-ico{width:44px;height:44px;border-radius:14px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+.g-ttl{font-size:12px;font-weight:700;color:var(--text-dark);margin-bottom:3px}
+.g-dsc{font-size:10px;color:var(--gray-text);line-height:1.4}
+
+/* ══ HOW IT WORKS ══ */
+.steps{display:flex;flex-direction:column}
+.step{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--gray-border)}
+.step:last-child{border-bottom:none}
+.step-n{width:32px;height:32px;border-radius:10px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--blue-vtb);flex-shrink:0}
+.step-ttl{font-size:14px;font-weight:700;color:var(--text-dark);margin-bottom:2px}
+.step-dsc{font-size:12px;color:var(--gray-text);line-height:1.4}
+
+/* ══ PROMO ══ */
+.promo{background:linear-gradient(135deg,#7c4dff 0%,#9c27b0 100%);border-radius:var(--r-card);padding:16px;display:flex;gap:12px;align-items:center;position:relative;overflow:hidden}
+.promo::after{content:'';position:absolute;right:-20px;top:-20px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.08)}
+.promo-txt{flex:1}
+.promo-ttl{font-size:15px;font-weight:800;color:var(--white);margin-bottom:4px;line-height:1.2}
+.promo-dsc{font-size:12px;color:rgba(255,255,255,.75);line-height:1.4}
+.promo-card-wrap{width:64px;height:56px;flex-shrink:0;position:relative;z-index:1}
+
+/* ══ CTA ══ */
+.cta-bar{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:430px;
+  background:var(--white);
+  padding:12px 16px calc(14px + var(--safe-b));
+  border-top:1px solid var(--gray-border);
+  z-index:300;
+  box-shadow:0 -4px 20px rgba(0,0,0,.09);
+}
+.cta-info{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cta-lbl{font-size:12px;color:var(--gray-text)}
+.cta-mo{font-size:11px;color:var(--gray-text)}
+.cta-val{font-size:15px;font-weight:700;color:var(--text-dark)}
+.cta-btn{
+  width:100%;background:var(--blue-vtb);color:var(--white);border:none;
+  border-radius:var(--r-btn);padding:17px;font-size:17px;font-weight:700;
+  cursor:pointer;letter-spacing:-.2px;transition:all .22s cubic-bezier(.4,0,.2,1);
+  position:relative;overflow:hidden;
+}
+.cta-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transform:translateX(-100%);transition:transform .5s}
+.cta-btn:hover{background:#003d8a;box-shadow:0 6px 20px rgba(0,84,179,.35)}
+.cta-btn:hover::after{transform:translateX(100%)}
+.cta-btn:active{transform:scale(.98)}
+.cta-note{text-align:center;margin-top:8px;font-size:11px;color:var(--gray-text)}
+
+/* ══ DESKTOP ══ */
+@media(min-width:768px){
+  body{display:flex;flex-direction:column;min-height:100vh}
+  .dh{display:flex!important}
+  .shell{
+    max-width:1200px;margin:36px auto;border-radius:28px;
+    overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.14);
+    min-height:unset;
+  }
+  .app-hdr{display:none}
+  .hero{padding:40px 48px 56px}
+  .hero-product{gap:28px;margin-bottom:28px}
+  .hero-img{width:130px;height:130px;border-radius:24px}
+  .hero-name{font-size:30px}
+  .hero-price{font-size:34px}
+  .sheet{
+    border-radius:0;padding-bottom:0;
+    display:grid;grid-template-columns:1fr 380px;gap:0;
+  }
+  .sheet-handle{display:none}
+  .col-l{padding:32px 32px 48px;border-right:1px solid var(--gray-border)}
+  .col-r{padding:32px;background:var(--gray-card)}
+  .cta-bar{
+    position:sticky;bottom:24px;
+    left:unset;transform:none;max-width:unset;
+    border-radius:20px;border:1px solid var(--gray-border);
+    box-shadow:0 4px 20px rgba(0,0,0,.08);
+    margin-top:8px;
+  }
+  .mobile-only{display:none!important}
+}
+@media(max-width:767px){
+  body{background:#fff}
+  .dh{display:none!important}
+  .desktop-only{display:none!important}
+  .col-l,.col-r{display:contents}
+}
+
+/* ══ ANIMS ══ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.anim{opacity:0;animation:fadeUp .4s ease forwards}
+.anim:nth-child(1){animation-delay:.06s}.anim:nth-child(2){animation-delay:.13s}
+.anim:nth-child(3){animation-delay:.19s}.anim:nth-child(4){animation-delay:.25s}
+.anim:nth-child(5){animation-delay:.31s}.anim:nth-child(6){animation-delay:.37s}
+</style>
+</head>
+<body>
+
+<header class="dh">
+  <a href="#" class="dh-logo">
+    <img src="https://h.vtb.ru/projects/vtbfl/files/MainLogo/MainLogoVTB.png" alt="ВТБ">
+  </a>
+  <nav class="dh-nav">
+    <a href="#">Главная</a><a href="#">Платежи</a><a href="#">Продукты</a><a href="#">История</a>
+  </nav>
+  <button class="dh-btn">Войти в ВТБ</button>
+</header>
+
+<div class="shell">
+
+  <div class="app-hdr mobile-only">
+    <a href="#" class="dh-logo">
+      <img src="https://h.vtb.ru/projects/vtbfl/files/MainLogo/MainLogoVTB.png" alt="ВТБ">
+    </a>
+    <a href="#" class="vtb-online-btn">
+      <div class="btn-icon">
+        <svg width="9" height="9" viewBox="0 0 10 10" fill="none">
+          <path d="M2 8 L8 2 M8 2 H4 M8 2 V6" stroke="#0054b3" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      ВТБ Онлайн
+    </a>
+  </div>
+
+  <div class="hero">
+    <div class="hero-product">
+      <div class="hero-img">
+        <img src="/vtb/images/iphone.png" alt="iPhone 17 Pro"
+          onerror="this.style.display='none';this.parentElement.style.background='rgba(255,255,255,0.12)'">
+      </div>
+      <div class="hero-txt">
+        <div class="hero-eyebrow">Оформить через ВТБ Сплит</div>
+        <div class="hero-name">iPhone 17 Pro</div>
+        <div class="hero-sub">256 ГБ · Серебристый</div>
+        <div class="hero-price">119 990 ₽</div>
+        <div class="hero-pnote">полная стоимость</div>
+      </div>
+    </div>
+    <div class="hero-chips">
+      <div class="chip">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Без переплат
+      </div>
+      <div class="chip">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        За 2 минуты
+      </div>
+      <div class="chip">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        Любая карта
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+
+    <!-- LEFT COL -->
+    <div class="col-l">
+
+      <!-- PLANS -->
+      <div class="sec anim">
+        <div class="sec-title">Выберите <span>срок оплаты</span></div>
+        <div class="plans-row">
+
+          <div class="plan-card active" data-months="2" onclick="selectPlan(this)">
+            <div class="plan-pop">Без переплаты</div>
+            <div class="plan-num">2</div>
+            <div class="plan-unit">мес.</div>
+            <div class="plan-price" id="pp-2">—</div>
+            <div class="plan-mo">в месяц</div>
+            <span class="plan-tag">без переплат</span>
+            <div class="plan-tick"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+          </div>
+
+          <div class="plan-card" data-months="4" onclick="selectPlan(this)">
+            <div class="plan-num">4</div>
+            <div class="plan-unit">мес.</div>
+            <div class="plan-price" id="pp-4">—</div>
+            <div class="plan-mo">в месяц</div>
+            <span class="plan-tag">с переплатой</span>
+            <div class="plan-tick"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+          </div>
+
+          <div class="plan-card" data-months="6" onclick="selectPlan(this)">
+            <div class="plan-num">6</div>
+            <div class="plan-unit">мес.</div>
+            <div class="plan-price" id="pp-6">—</div>
+            <div class="plan-mo">в месяц</div>
+            <span class="plan-tag">с переплатой</span>
+            <div class="plan-tick"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SCHEDULE -->
+      <div class="sec anim">
+        <div class="sec-title">График платежей</div>
+
+        <!-- Yandex-style progress -->
+        <div class="prog-row-wrap">
+          <div class="prog-bars" id="prog-bars"></div>
+          <div class="prog-label-row">
+            <span class="prog-today">Сегодня 0 ₽</span>
+            <span class="prog-rest" id="prog-rest"></span>
+          </div>
+        </div>
+
+        <div class="sch-wrap">
+          <div class="sch-top">
+            <span class="sch-lbl">Платёжный план</span>
+            <span class="sch-ttl" id="sch-ttl">—</span>
+          </div>
+          <div class="sch-today">
+            <div class="sch-tl">
+              <div class="dot-green"></div>
+              <div>
+                <div class="sch-today-name">Сегодня</div>
+                <div class="sch-today-sub">Оплата не требуется</div>
+              </div>
+            </div>
+            <div class="sch-today-amt">0 ₽</div>
+          </div>
+          <div class="sch-list" id="sch-list"></div>
+          <div class="sch-more" id="sch-more"></div>
+        </div>
+      </div>
+
+      <!-- HOW IT WORKS -->
+      <div class="sec anim">
+        <div class="sec-title">Как это работает</div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div><div class="step-ttl">Выберите срок и нажмите «Оформить»</div><div class="step-dsc">Одобрение за 2 минуты, без справок</div></div></div>
+          <div class="step"><div class="step-n">2</div><div><div class="step-ttl">Сегодня платите 0 ₽</div><div class="step-dsc">Товар ваш сразу — первые 2 платежа без процентов</div></div></div>
+          <div class="step"><div class="step-n">3</div><div><div class="step-ttl">Платежи каждые полмесяца</div><div class="step-dsc">Автоматически списываются с любой карты</div></div></div>
+          <div class="step"><div class="step-n">4</div><div><div class="step-ttl">Первые 2 платежа — всегда 0%</div><div class="step-dsc">Без скрытых комиссий, всё прозрачно</div></div></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COL -->
+    <div class="col-r">
+
+      <!-- CASHBACK -->
+      <div class="sec anim">
+        <div class="sec-title">Кешбэк <span>мультибонусами</span></div>
+        <div class="cashback-card">
+          <div class="cb-bills">
+            <svg viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="b1" x1="0" y1="0" x2="64" y2="56"><stop stop-color="#b39ddb"/><stop offset="1" stop-color="#7e57c2"/></linearGradient>
+                <linearGradient id="b2" x1="0" y1="0" x2="64" y2="56"><stop stop-color="#90caf9"/><stop offset="1" stop-color="#1565c0"/></linearGradient>
+                <linearGradient id="b3" x1="0" y1="0" x2="64" y2="56"><stop stop-color="#80deea"/><stop offset="1" stop-color="#00838f"/></linearGradient>
+              </defs>
+              <rect x="6" y="26" width="52" height="24" rx="5" fill="url(#b1)" transform="rotate(-8 6 26)"/>
+              <rect x="3" y="20" width="52" height="24" rx="5" fill="url(#b2)" transform="rotate(-3 3 20)"/>
+              <rect x="2" y="16" width="52" height="24" rx="5" fill="url(#b3)"/>
+              <rect x="4" y="19" width="48" height="18" rx="3" fill="rgba(255,255,255,.1)"/>
+              <text x="8" y="33" font-size="15" font-weight="900" fill="rgba(255,255,255,.55)" font-family="sans-serif">5%</text>
+              <circle cx="44" cy="28" r="6" fill="rgba(255,255,255,.12)"/>
+            </svg>
+          </div>
+          <div class="cb-text">
+            <div class="cb-sub">Начислим бонусами ВТБ</div>
+            <div class="cb-amt" id="cb-amt">—</div>
+            <div class="cb-desc">5% от суммы · 1 бонус = 1 ₽<br>Начисляем мгновенно</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMO -->
+      <div class="sec anim">
+        <div class="promo">
+          <div class="promo-txt">
+            <div class="promo-ttl">Кешбэк до 15%<br>с картой ВТБ</div>
+            <div class="promo-dsc">Платите картой ВТБ — получайте больше бонусов</div>
+          </div>
+          <div class="promo-card-wrap">
+            <svg viewBox="0 0 64 56" fill="none"><defs><linearGradient id="cg" x1="0" y1="0" x2="64" y2="56"><stop stop-color="#e3f2fd"/><stop offset="1" stop-color="#90caf9"/></linearGradient></defs><rect x="4" y="14" width="56" height="36" rx="8" fill="url(#cg)" opacity=".85" transform="rotate(-7 4 14)"/><rect x="4" y="12" width="56" height="36" rx="8" fill="url(#cg)"/><rect x="4" y="22" width="56" height="8" fill="rgba(0,0,0,.14)"/><circle cx="46" cy="32" r="6" fill="rgba(255,255,255,.25)"/><circle cx="52" cy="32" r="6" fill="rgba(255,255,255,.18)"/><rect x="10" y="33" width="18" height="3" rx="1.5" fill="rgba(255,255,255,.45)"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- GUARANTEES -->
+      <div class="sec anim">
+        <div class="sec-title">Гарантии</div>
+        <div class="g-grid">
+          <div class="g-card">
+            <div class="g-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0054b3" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div class="g-ttl">Безопасно</div><div class="g-dsc">Шифрование банковского уровня</div>
+          </div>
+          <div class="g-card">
+            <div class="g-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0054b3" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+            <div class="g-ttl">2 минуты</div><div class="g-dsc">Мгновенное одобрение</div>
+          </div>
+          <div class="g-card">
+            <div class="g-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0054b3" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
+            <div class="g-ttl">Любой банк</div><div class="g-dsc">Карта любого российского банка</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DESKTOP CTA -->
+      <div class="cta-bar desktop-only" id="cta-desk">
+        <div class="cta-info">
+          <div>
+            <div class="cta-lbl" id="cta-desk-label">Ежемесячный платёж</div>
+            <div class="cta-mo" id="cta-desk-delay">первый — через 30 дней</div>
+          </div>
+          <div class="cta-val" id="cta-val-d">—</div>
+        </div>
+        <button class="cta-btn" onclick="handleCTA()">Войти и оформить</button>
+        <div class="cta-note">Сегодня 0 ₽ · Без скрытых комиссий</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE CTA -->
+<div class="cta-bar mobile-only" id="cta-mob">
+  <div class="cta-info">
+    <div>
+      <div class="cta-lbl" id="cta-mob-label">Ежемесячный платёж</div>
+      <div class="cta-mo" id="cta-mob-delay">первый — через 30 дней</div>
+    </div>
+    <div class="cta-val" id="cta-val-m">—</div>
+  </div>
+  <button class="cta-btn" onclick="handleCTA()">Войти и оформить</button>
+  <div class="cta-note">Сегодня 0 ₽ · Без скрытых комиссий</div>
+</div>
+
+<script>
+/*
+  BASE = 119 990 ₽
+  2 мес → 4 платежа каждые 2 недели, 0% → платёж = 119990/4 = 29 998 ₽
+  4 мес → 8 платежей: первые 2 (0%), следующие 6... 
+    Но логика: 2 мес = 0%, 2 мес = 30% годовых
+    Разбиваем: 119990/2 = 59 995 без % (2 платежа по 29 998)
+               59 995 × 30%/12 × 2 = 2 999.75 ≈ 3 000 переплата
+               итого 122 990 / 8 платежей = 15 374 / платёж
+  6 мес → 12 платежей: 2 мес 0%, 4 мес 30%
+               119990/3 = 39 997 без % (4 платежа по 9 999)
+               79 993 × 30%/12 × 4 = 7 999 переплата
+               итого 127 990 / 12 = 10 666 / платёж
+*/
+const BASE = 119990;
+function roundUp(n) {
+  return Math.ceil(n);
+}
+const PLANS = {
+  2: {
+    months: 2,
+    payments: 4,
+    freeP: 4,
+    paidP: 0,
+    payment: roundUp(BASE / 4),
+    total: roundUp(BASE),
+    bars: 5,
+    hasInterest: false,
+    interval: '2 недели',
+    intervalLabel: 'Платёж раз в полмесяца',
+    firstDelay: '15',
+    firstDelayLabel: 'через 15 дней',
+  },
+  4: {
+    months: 4,
+    payments: 4,
+    freeP: 2,
+    paidP: 2,
+    total: roundUp(BASE / 2 + BASE / 2 * (1 + 0.30 / 12 * 2)),
+    payment: roundUp((BASE / 2 + BASE / 2 * (1 + 0.30 / 12 * 2)) / 4),
+    bars: 5,
+    hasInterest: true,
+    interval: 'месяц',
+    intervalLabel: 'Ежемесячный платёж',
+    firstDelay: '30',
+    firstDelayLabel: 'через 30 дней',
+  },
+  6: {
+    months: 6,
+    payments: 6,
+    freeP: 2,
+    paidP: 4,
+    total: roundUp(BASE / 3 + BASE * 2 / 3 * (1 + 0.30 / 12 * 4)),
+    payment: roundUp((BASE / 3 + BASE * 2 / 3 * (1 + 0.30 / 12 * 4)) / 6),
+    bars: 7,
+    hasInterest: true,
+    interval: 'месяц',
+    intervalLabel: 'Ежемесячный платёж',
+    firstDelay: '30',
+    firstDelayLabel: 'через 30 дней',
+  },
+};
+let active = 2;
+
+const R = '\u00a0₽';
+function fmt(n){ return n.toLocaleString('ru-RU') + R }
+
+function getPaymentDates(payments, interval, startDate = null) {
+  const arr = [];
+  const now = startDate ? new Date(startDate) : new Date();
+  
+  // Устанавливаем текущую дату как базовую
+  const startDay = now.getDate();
+  
+  for (let i = 1; i <= payments; i++) {
+    const d = new Date(now);
+    
+    if (interval === '2 недели') {
+      // Для 2 недель — прибавляем 14 дней
+      d.setDate(d.getDate() + i * 14);
+    } else {
+      // Для месяцев — прибавляем i месяцев, сохраняя число
+      d.setMonth(d.getMonth() + i);
+      
+      // Корректируем, если число вышло за пределы месяца
+      // Например, 31 марта + 1 месяц = 30 апреля (а не 1 мая)
+      const expectedDay = startDay;
+      const lastDayOfMonth = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+      
+      if (expectedDay > lastDayOfMonth) {
+        d.setDate(lastDayOfMonth);
+      } else {
+        d.setDate(expectedDay);
+      }
+    }
+    
+    arr.push(d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }));
+  }
+  
+  return arr;
+}
+
+function renderCTA(months){
+  const p = PLANS[months];
+  const txt = fmt(p.payment);
+  
+  // Обновляем сумму платежа
+  const valDesk = document.getElementById('cta-val-d');
+  const valMob = document.getElementById('cta-val-m');
+  if (valDesk) valDesk.textContent = txt;
+  if (valMob) valMob.textContent = txt;
+  
+  // Обновляем текст по ID
+  const deskLabel = document.getElementById('cta-desk-label');
+  const mobLabel = document.getElementById('cta-mob-label');
+  const deskDelay = document.getElementById('cta-desk-delay');
+  const mobDelay = document.getElementById('cta-mob-delay');
+  
+  if (deskLabel) deskLabel.textContent = p.intervalLabel;
+  if (mobLabel) mobLabel.textContent = p.intervalLabel;
+  if (deskDelay) deskDelay.textContent = `первый — ${p.firstDelayLabel}`;
+  if (mobDelay) mobDelay.textContent = `первый — ${p.firstDelayLabel}`;
+}
+
+// Fill plan prices on load
+Object.entries(PLANS).forEach(([m, p]) => {
+  const el = document.getElementById('pp-' + m);
+  if(el) {
+    // Для 2 месяцев показываем сумму за МЕСЯЦ (2 платежа), для остальных оставляем как есть
+    if (m === '2') {
+      const monthlyPayment = p.payment * 2; // 2 платежа в месяц
+      el.textContent = fmt(monthlyPayment);
+    } else {
+      el.textContent = fmt(p.payment);
+    }
+  }
+});
+
+function renderBars(months){
+  const p = PLANS[months];
+  let html = '';
+  // Количество полосок = количество платежей + 1 (сегодня)
+  const barsCount = p.payments + 1;
+  for(let i = 0; i < barsCount; i++){
+    html += `<div class="pb${i === 0 ? ' filled' : ''}"></div>`;
+  }
+  document.getElementById('prog-bars').innerHTML = html;
+  
+  const intervalText = p.interval === '2 недели' ? 'каждые 2 недели' : 'раз в месяц';
+  document.getElementById('prog-rest').textContent =
+    `${p.payments} платежа ${intervalText ? 'по ' + intervalText : ''} по ${fmt(p.payment)}`;
+  const paymentWord = p.payments === 4 ? 'платежа' : 'платежей';
+  document.getElementById('prog-rest').textContent =
+    `${p.payments} ${paymentWord} ${intervalText ? 'по ' + intervalText : ''} по ${fmt(p.payment)}`;
+}
+
+function renderSchedule(months){
+  const p = PLANS[months];
+  const ds = getPaymentDates(p.payments, p.interval);
+  document.getElementById('sch-ttl').textContent = fmt(p.total) + ' итого';
+
+  const showN = Math.min(4, p.payments);
+  let html = '';
+  for(let i = 0; i < showN; i++){
+    const isFree = i < p.freeP;
+    const rateTag = isFree
+      ? '<span class="sch-rate-tag" style="color:#2e7d32">0%</span>'
+      : '<span class="sch-rate-tag" style="color:#e65100">30%</span>';
+    html += `
+      <div class="sch-item">
+        <div class="dot-blue"></div>
+        <div class="sch-date">${ds[i]} ${rateTag}</div>
+        <div class="sch-amt">${fmt(p.payment)}</div>
+      </div>`;
+  }
+  document.getElementById('sch-list').innerHTML = html;
+
+  const more = document.getElementById('sch-more');
+  const rem = p.payments - showN;
+  more.textContent = rem > 0
+    ? `+ ещё ${rem} платежа по ${fmt(p.payment)}`
+    : '';
+}
+
+function renderCashback(){
+  document.getElementById('cb-amt').textContent = fmt(Math.round(BASE * 0.05));
+}
+
+function render(months){
+  renderBars(months);
+  renderSchedule(months);
+  renderCTA(months);
+  renderCashback();
+}
+
+function selectPlan(el){
+  document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  active = parseInt(el.dataset.months);
+  render(active);
+}
+
+let busy = false;
+
+function layoutCTA(){
+  const desk = window.innerWidth >= 768;
+  document.getElementById('cta-mob').style.display = desk ? 'none' : '';
+  document.getElementById('cta-desk').style.display = desk ? '' : 'none';
+}
+window.addEventListener('resize', layoutCTA);
+layoutCTA();
+render(active);
+</script>
+</body>
+</html>

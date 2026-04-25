@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ВТБ Пай — Карта</title>
+<link rel="icon" type="image/png" sizes="32x32" href="https://s.vtb.ru/resources/favicons/favicon-32x32.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="https://s.vtb.ru/resources/favicons/favicon-16x16.png"/>
+<style>
+:root {
+  --blue:       #0054b3;
+  --blue-dark:  #0a1628;
+  --blue-mid:   #1565c0;
+  --blue-lite:  #e8f0fb;
+  --blue-pale:  #f0f6ff;
+  --teal:       #26c6da;
+  --green:      #00c853;
+  --green-lite: #e8f5e9;
+  --orange:     #f57c00;
+  --orange-lite:#fff3e0;
+  --purple:     #7c3aed;
+  --purple-lite:#f3eeff;
+  --red:        #e53935;
+  --gray-bg:    #eef1f6;
+  --gray-card:  #f5f7fa;
+  --gray-brd:   #e5e9f0;
+  --gray-txt:   #8a9ab5;
+  --text:       #111827;
+  --text-mid:   #374151;
+  --white:      #ffffff;
+  --nav-bg:     #162040;
+  --safe-b:     env(safe-area-inset-bottom, 0px);
+  --font:       -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Roboto', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--gray-bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* ═══ DESKTOP SHELL ═══ */
+.d-wrap{display:none;min-height:100vh;flex-direction:column}
+.dh{background:var(--white);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--gray-brd);position:sticky;top:0;z-index:200;box-shadow:0 1px 0 var(--gray-brd)}
+.dh-left{display:flex;align-items:center}
+.dh-logo{display:flex;align-items:center;text-decoration:none}
+.dh-logo img{height:30px;width:auto;display:block}
+.dh-logo-svg{display:none;align-items:center;gap:8px}
+.dh-logo-svg-bars{display:flex;flex-direction:column;gap:3.5px}
+.dh-logo-svg-bars span{display:block;background:var(--blue);border-radius:2px;height:3px}
+.dh-logo-svg-bars span:nth-child(1){width:22px}.dh-logo-svg-bars span:nth-child(2){width:14px}.dh-logo-svg-bars span:nth-child(3){width:18px}
+.dh-logo-svg-text{font-size:22px;font-weight:900;color:var(--blue);letter-spacing:-.5px}
+.dh-right{display:flex;align-items:center;gap:8px}
+.dh-search-btn{width:40px;height:40px;border-radius:50%;border:none;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-mid);transition:background .15s}
+.dh-search-btn:hover{background:var(--gray-bg)}
+.d-body{display:grid;grid-template-columns:280px 1fr 324px;gap:16px;max-width:1320px;margin:0 auto;padding:20px 20px 48px;width:100%;align-items:start}
+.d-left{display:flex;flex-direction:column;gap:16px;position:sticky;top:76px}
+.sidebar-user{background:var(--white);border-radius:18px;padding:18px;display:flex;align-items:center;gap:12px;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.s-avatar{width:48px;height:48px;border-radius:50%;background:var(--gray-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.s-name{font-size:16px;font-weight:600;color:var(--text);line-height:1.35}
+.sidebar-nav{background:var(--white);border-radius:18px;padding:6px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.snav-a{display:flex;align-items:center;gap:14px;padding:14px 14px;border-radius:12px;font-size:15px;font-weight:500;color:var(--text-mid);text-decoration:none;transition:all .15s ease}
+.snav-a:hover{background:#f4f6fa}
+.snav-a.active{background:#eef2f8;color:var(--text);font-weight:600}
+.snav-ico{flex-shrink:0;color:var(--text-mid);opacity:.65}
+.snav-a.active .snav-ico{opacity:1;color:var(--text)}
+.sidebar-new{display:flex;align-items:center;gap:14px;padding:16px 18px;font-size:15px;font-weight:500;color:var(--text-mid);background:var(--white);border-radius:18px;border:none;width:100%;text-align:left;cursor:pointer;transition:background .12s;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.sidebar-new:hover{background:#ebedf0}
+.s-star-ico{flex-shrink:0;opacity:.5}
+.d-center{display:flex;flex-direction:column;gap:12px;min-width:0}
+.d-right{display:flex;flex-direction:column;gap:12px;position:sticky;top:80px}
+.support-card{border-radius:20px;overflow:hidden;position:relative;min-height:460px;display:flex;flex-direction:column;background:#0a2a6e}
+.support-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.support-video-fallback{position:absolute;inset:0;background:linear-gradient(160deg,#0d2e7a 0%,#1155cc 45%,#0a5fd4 70%,#1a89e0 100%)}
+.support-inner{position:relative;z-index:1;padding:24px 20px 20px;display:flex;flex-direction:column;flex:1}
+.support-title{font-size:24px;font-weight:800;color:var(--white);margin-bottom:8px;line-height:1.2}
+.support-sub{font-size:14px;color:rgba(255,255,255,.75);line-height:1.45;margin-bottom:16px}
+.support-bubbles{display:flex;flex-direction:column;gap:8px}
+.sb{padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.4;max-width:80%}
+.sb-in{background:rgba(255,255,255,.18);color:var(--white);align-self:flex-start;border-bottom-left-radius:4px}
+.sb-out{background:rgba(255,255,255,.28);color:var(--white);align-self:flex-end;border-bottom-right-radius:4px}
+.sb-dots{background:rgba(255,255,255,.18);padding:10px 16px;border-radius:14px;border-bottom-left-radius:4px;display:flex;gap:4px;align-items:center;align-self:flex-start}
+.sb-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6)}
+.support-robot-wrap{flex:1;display:flex;align-items:flex-end;justify-content:center;margin:8px -20px 0;overflow:hidden}
+.support-robot-wrap img{width:100%;max-width:280px;object-fit:contain;display:block}
+.support-msg-btn{background:var(--white);border-radius:14px;padding:14px 18px;margin-top:12px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;border:none;width:100%;text-align:left;transition:opacity .15s}
+.support-msg-btn:hover{opacity:.92}
+.support-msg-txt{font-size:15px;font-weight:600;color:var(--text)}
+.support-msg-badge{background:#e53935;color:var(--white);font-size:12px;font-weight:700;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* ═══ MOBILE SHELL ═══ */
+.m-wrap{display:flex;flex-direction:column;min-height:100svh}
+.mob-topbar{background:var(--blue-dark);padding:12px 20px 10px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200}
+.mob-title{font-size:17px;font-weight:600;color:var(--white)}
+.mob-btns{display:flex;gap:8px}
+.mob-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mob-content{flex:1;padding-bottom:calc(72px + var(--safe-b));overflow-y:auto}
+.mob-nav{position:fixed;bottom:0;left:0;right:0;z-index:300;padding:0 10px calc(8px + var(--safe-b));pointer-events:none;transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.mob-nav.hidden{transform:translateY(calc(100% + 16px))}
+.mob-nav-inner{background:var(--nav-bg);border-radius:22px;display:flex;align-items:center;padding:2px 4px;pointer-events:all;box-shadow:0 -4px 24px rgba(0,0,0,.28)}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;padding:9px 2px 7px;font-size:10px;font-weight:500;color:rgba(255,255,255,.48);border:none;background:none;cursor:pointer;text-decoration:none;position:relative;transition:color .15s}
+.nav-item.active{color:var(--white)}
+.nav-item svg{margin-bottom:2px}
+.nav-badge{position:absolute;top:7px;right:calc(50% - 18px);background:#e53935;color:var(--white);font-size:9px;font-weight:700;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+@media(min-width:768px){.m-wrap{display:none}.d-wrap{display:flex}}
+@media(max-width:767px){.d-wrap{display:none}.m-wrap{display:flex}}
+@media (max-width: 767px) {
+  .card-visual .split-img {
+    width: 130px;
+    height: 130px;
+    right: -24px;
+    bottom: -24px;
+  }
+}
+
+/* ═══════════════════════════════════
+   SPLIT CARD PAGE STYLES
+═══════════════════════════════════ */
+
+/* ── BACK ROW ── */
+.back-row{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.back-link{display:flex;align-items:center;gap:6px;color:var(--blue);font-size:14px;font-weight:600;text-decoration:none;border:none;background:none;cursor:pointer;font-family:var(--font);padding:0}
+.back-link:hover{opacity:.75}
+
+/* ── CARD VISUAL ── */
+.card-visual{
+  border-radius:24px;min-height:210px;position:relative;overflow:hidden;
+  padding:28px 24px 24px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+/* Base tier gradient */
+.card-visual.base{
+  background:linear-gradient(135deg,#0a1e5e 0%,#0054b3 45%,#1976d2 75%,#29b6f6 100%);
+}
+/* Pro tier gradient */
+.card-visual.pro{
+  background:linear-gradient(135deg,#1a0550 0%,#5b21b6 40%,#7c3aed 70%,#a78bfa 100%);
+}
+.cv-bg1{position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.1) 0%,transparent 65%)}
+.cv-bg2{position:absolute;bottom:-40px;left:20px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.07) 0%,transparent 65%)}
+/* chip pattern */
+.cv-chip-pattern{position:absolute;right:0;bottom:0;width:200px;height:200px;opacity:.06}
+
+.cv-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.cv-logo{display:flex;align-items:center;gap:8px}
+.cv-logo-bars{display:flex;flex-direction:column;gap:3px}
+.cv-logo-bars span{display:block;height:3px;background:rgba(255,255,255,.9);border-radius:2px}
+.cv-logo-bars span:nth-child(1){width:18px}.cv-logo-bars span:nth-child(2){width:12px}.cv-logo-bars span:nth-child(3){width:15px}
+.cv-logo-text{font-size:18px;font-weight:900;color:var(--white);letter-spacing:-.3px}
+.cv-tier{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.3px}
+.cv-tier.base{background:rgba(255,255,255,.15);color:var(--white)}
+.cv-tier.pro{background:rgba(255,255,255,.9);color:var(--purple)}
+
+.cv-mid{position:relative;z-index:1;margin:16px 0 0}
+.cv-label{font-size:12px;color:rgba(255,255,255,.65);margin-bottom:4px}
+.cv-balance{font-size:32px;font-weight:900;color:var(--white);letter-spacing:-1px;line-height:1}
+.cv-of{font-size:13px;color:rgba(255,255,255,.55);margin-top:4px}
+
+.cv-bottom{display:flex;align-items:flex-end;justify-content:space-between;position:relative;z-index:1}
+.cv-number{font-size:15px;font-weight:500;color:rgba(255,255,255,.8);letter-spacing:2px}
+.cv-chip{width:36px;height:28px}
+
+/* ── LIMIT BAR ── */
+.limit-bar-wrap{background:var(--white);border-radius:20px;padding:20px}
+.lb-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.lb-title{font-size:15px;font-weight:700;color:var(--text)}
+.lb-pct{font-size:13px;font-weight:700;color:var(--blue)}
+.lb-track{height:8px;background:var(--gray-brd);border-radius:4px;overflow:hidden;margin-bottom:8px}
+.lb-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--teal));transition:width .6s cubic-bezier(.4,0,.2,1)}
+.lb-row{display:flex;justify-content:space-between;font-size:12px;color:var(--gray-txt)}
+.lb-used{font-weight:600;color:var(--text)}
+
+/* ── ACTION BUTTONS ROW ── */
+.action-row{background:var(--white);border-radius:20px;padding:18px}
+.action-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.action-chip{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border:none;background:none;cursor:pointer;border-radius:14px;transition:background .15s;font-family:var(--font)}
+.action-chip:hover{background:var(--gray-card)}
+.ac-ico{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.ac-ico.blue{background:var(--blue-lite)}
+.ac-ico.green{background:var(--green-lite)}
+.ac-ico.purple{background:var(--purple-lite)}
+.ac-ico.gray{background:var(--gray-card);border:1px solid var(--gray-brd)}
+.ac-ico.orange{background:var(--orange-lite)}
+.ac-label{font-size:11px;font-weight:500;color:var(--text-mid);text-align:center;line-height:1.3}
+/* locked action */
+.action-chip.locked .ac-ico{opacity:.5}
+.action-chip.locked .ac-label{color:var(--gray-txt)}
+.lock-badge{position:absolute;bottom:-3px;right:-3px;width:16px;height:16px;border-radius:50%;background:var(--gray-txt);display:flex;align-items:center;justify-content:center}
+.ac-ico-wrap{position:relative}
+
+/* ── UPGRADE BANNER ── */
+.upgrade-banner{
+  border-radius:20px;overflow:hidden;position:relative;
+  padding:20px 20px 20px;
+  background:linear-gradient(135deg,#1a0550 0%,#5b21b6 50%,#7c3aed 100%);
+  display:flex;gap:16px;align-items:center;cursor:pointer;
+  transition:transform .18s,box-shadow .18s;
+}
+.upgrade-banner:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,58,237,.3)}
+.upgrade-banner::after{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.07)}
+.ub-ico{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:1}
+.ub-txt{flex:1;position:relative;z-index:1}
+.ub-label{font-size:11px;font-weight:600;color:rgba(255,255,255,.7);letter-spacing:.3px;text-transform:uppercase;margin-bottom:4px}
+.ub-title{font-size:17px;font-weight:800;color:var(--white);line-height:1.2;margin-bottom:4px}
+.ub-sub{font-size:12px;color:rgba(255,255,255,.7);line-height:1.4}
+.ub-perks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ub-perk{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.12);border-radius:20px;padding:3px 10px;font-size:11px;color:rgba(255,255,255,.9);font-weight:500}
+.ub-arrow{flex-shrink:0;position:relative;z-index:1;color:rgba(255,255,255,.6)}
+
+/* ── ACTIVE SPLITS ── */
+.splits-section{background:var(--white);border-radius:20px;padding:20px}
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sec-title{font-size:17px;font-weight:800;color:var(--text)}
+.sec-link{font-size:14px;font-weight:600;color:var(--blue);text-decoration:none;border:none;background:none;cursor:pointer;font-family:var(--font);padding:0}
+.sec-link:hover{opacity:.75}
+.split-item{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--gray-brd);cursor:pointer;transition:background .12s;border-radius:12px;padding:12px}
+.split-item:last-child{border-bottom:none}
+.split-item:hover{background:var(--gray-card)}
+.split-img {
+  position: absolute;
+  right: -25px;
+  bottom: -25px;
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 2;
+}
+.si-img{width:48px;height:48px;border-radius:12px;object-fit:cover;background:var(--gray-card);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px}
+.si-info{flex:1}
+.si-name{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px}
+.si-shop{font-size:12px;color:var(--gray-txt)}
+.si-right{text-align:right}
+.si-remaining{font-size:15px;font-weight:700;color:var(--text)}
+.si-next{font-size:11px;color:var(--gray-txt);margin-top:1px}
+.si-bars{display:flex;gap:2px;margin-top:5px;justify-content:flex-end}
+.si-bar{width:18px;height:3px;border-radius:2px;background:var(--gray-brd)}
+.si-bar.done{background:var(--blue)}
+
+/* ── REQUISITES ── */
+.req-section{background:var(--white);border-radius:20px;padding:20px}
+.req-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--gray-brd)}
+.req-row:last-child{border-bottom:none}
+.req-label{font-size:13px;color:var(--gray-txt)}
+.req-val{font-size:14px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px}
+.copy-btn{background:none;border:none;cursor:pointer;color:var(--gray-txt);padding:4px;border-radius:8px;transition:color .15s}
+.copy-btn:hover{color:var(--blue)}
+
+/* ── CASHBACK ── */
+.cashback-row{background:linear-gradient(135deg,#0054b3 0%,#1976d2 60%,#0091ea 100%);border-radius:20px;padding:18px 20px;display:flex;align-items:center;gap:16px;position:relative;overflow:hidden;cursor:pointer}
+.cashback-row::before{content:'';position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.cb-ico{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:1}
+.cb-info{flex:1;position:relative;z-index:1}
+.cb-label{font-size:12px;color:rgba(255,255,255,.7);margin-bottom:3px}
+.cb-val{font-size:22px;font-weight:900;color:var(--white);letter-spacing:-.5px;line-height:1}
+.cb-sub{font-size:11px;color:rgba(255,255,255,.6);margin-top:3px}
+.cb-pct{font-size:28px;font-weight:900;color:rgba(255,255,255,.18);letter-spacing:-1px;position:relative;z-index:1;font-style:italic}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:500;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-sheet{background:var(--white);border-radius:24px 24px 0 0;padding:8px 24px 36px;width:100%;max-width:480px;transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.modal-overlay.open .modal-sheet{transform:translateY(0)}
+.modal-handle{width:36px;height:4px;background:var(--gray-brd);border-radius:2px;margin:12px auto 20px}
+.modal-title{font-size:20px;font-weight:800;color:var(--text);margin-bottom:8px}
+.modal-sub{font-size:14px;color:var(--text-mid);line-height:1.55;margin-bottom:20px}
+.modal-warn{background:var(--orange-lite);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--orange);font-weight:500;margin-bottom:20px;display:flex;gap:8px;align-items:flex-start;line-height:1.4}
+.modal-pro-perks{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.mp-perk{display:flex;align-items:center;gap:12px;padding:12px;background:var(--purple-lite);border-radius:12px}
+.mp-perk-ico{width:36px;height:36px;border-radius:10px;background:var(--purple);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mp-perk-title{font-size:14px;font-weight:600;color:var(--text)}
+.mp-perk-sub{font-size:12px;color:var(--gray-txt)}
+.modal-btns{display:flex;flex-direction:column;gap:10px}
+.modal-btn-primary{background:var(--blue);color:var(--white);border:none;border-radius:60px;padding:16px;font-size:16px;font-weight:700;cursor:pointer;font-family:var(--font);transition:background .2s}
+.modal-btn-primary:hover{background:#003d8a}
+.modal-btn-primary.purple{background:var(--purple)}
+.modal-btn-primary.purple:hover{background:#6d28d9}
+.modal-btn-secondary{background:var(--gray-card);color:var(--text);border:none;border-radius:60px;padding:16px;font-size:16px;font-weight:600;cursor:pointer;font-family:var(--font);transition:background .2s}
+.modal-btn-secondary:hover{background:var(--gray-brd)}
+
+/* Transfer form */
+.transfer-form{display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
+.tf-label{font-size:13px;font-weight:600;color:var(--text-mid);margin-bottom:6px}
+.tf-input{width:100%;padding:14px 16px;border:2px solid var(--gray-brd);border-radius:14px;font-size:16px;font-weight:600;color:var(--text);background:var(--white);outline:none;font-family:var(--font);transition:border-color .15s}
+.tf-input:focus{border-color:var(--blue)}
+.tf-note{font-size:12px;color:var(--gray-txt);background:var(--orange-lite);border-radius:10px;padding:10px 12px;color:var(--orange);font-weight:500;display:flex;gap:6px;align-items:flex-start}
+
+/* Snackbar */
+.snackbar{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);background:#111827;color:var(--white);font-size:14px;font-weight:500;padding:12px 20px;border-radius:60px;z-index:600;opacity:0;transition:all .3s;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.snackbar.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Fade anim */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fadeUp .38s ease both}
+.fu:nth-child(1){animation-delay:.05s}.fu:nth-child(2){animation-delay:.10s}
+.fu:nth-child(3){animation-delay:.15s}.fu:nth-child(4){animation-delay:.20s}
+.fu:nth-child(5){animation-delay:.25s}.fu:nth-child(6){animation-delay:.30s}
+.fu:nth-child(7){animation-delay:.35s}.fu:nth-child(8){animation-delay:.40s}
+</style>
+</head>
+<body>
+
+<!-- ═══ DESKTOP ═══ -->
+<div class="d-wrap">
+  <header class="dh">
+    <div class="dh-left">
+      <a href="vtb.html" class="dh-logo">
+        <img src="https://h.vtb.ru/projects/vtbfl/files/MainLogo/MainLogoVTB.png" alt="ВТБ"
+          onerror="this.style.display='none';document.querySelector('.dh-logo-svg').style.display='flex'">
+        <span class="dh-logo-svg">
+          <span class="dh-logo-svg-bars"><span></span><span></span><span></span></span>
+          <span class="dh-logo-svg-text">ВТБ</span>
+        </span>
+      </a>
+    </div>
+    <div class="dh-right">
+      <button class="dh-search-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="d-body">
+    <!-- SIDEBAR -->
+    <aside class="d-left">
+      <div class="sidebar-user">
+        <div class="s-avatar"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8a9ab5" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg></div>
+        <div class="s-name" onclick="window.location.href='vtb-main-active.html'">Клиент<br>С_паем</div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="vtb-main-active.html" class="snav-a"><span class="snav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg></span>Главная</a>
+        <a href="#" class="snav-a"><span class="snav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 16l-4-4 4-4"/><path d="M17 8l4 4-4 4"/><line x1="3" y1="12" x2="21" y2="12"/></svg></span>Платежи</a>
+        <a href="#" class="snav-a"><span class="snav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>История</a>
+        <a href="#" class="snav-a"><span class="snav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></span>Справки</a>
+        <a href="#" class="snav-a active"><span class="snav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></span>Продукты</a>
+      </nav>
+      <button class="sidebar-new"><span class="s-star-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a9ab5" stroke-width="1.8" stroke-linecap="round"><path d="M12 2l1.8 5.5H19l-4.6 3.3 1.8 5.5L12 13l-4.2 3.3 1.8-5.5L5 7.5h5.2L12 2z"/></svg></span>Открыть новый продукт</button>
+    </aside>
+
+    <!-- CENTER -->
+    <main class="d-center" id="d-center"><!-- rendered by JS --></main>
+
+    <!-- RIGHT -->
+    <aside class="d-right">
+      <div class="support-card fu">
+        <video class="support-video" src="https://s.vtb.ru/mf/mf_1488_aside/0.1.2/static/media/mass3.361326d7.mp4" autoplay loop muted playsinline></video>
+        <div class="support-video-fallback"></div>
+        <div class="support-inner">
+          <div class="support-title">Поддержка 24/7</div>
+          <div class="support-sub">Помощник ВТБ мгновенно ответит на ваши вопросы.</div>
+          <div class="support-bubbles">
+            <div class="sb sb-in">Как увеличить лимит?</div>
+            <div class="sb sb-out">Расскажи про Про</div>
+            <div class="sb-dots"><div class="sb-dot"></div><div class="sb-dot" style="opacity:.45"></div><div class="sb-dot" style="opacity:.25"></div></div>
+          </div>
+          <div class="support-robot-wrap"><img src="https://s.vtb.ru/mf/mf_1488_aside/0.1.2/static/media/robot.cfd430f8.png" alt="" onerror="this.style.display='none'"></div>
+          <button class="support-msg-btn"><span class="support-msg-txt">Новое сообщение</span><span class="support-msg-badge">6</span></button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ═══ MOBILE ═══ -->
+<div class="m-wrap">
+  <div class="mob-content" id="mob-scroll">
+    <div id="m-center" style="padding:14px 14px 0;display:flex;flex-direction:column;gap:12px"></div>
+    <div style="height:16px"></div>
+  </div>
+  <nav class="mob-nav" id="mob-nav">
+    <div class="mob-nav-inner">
+      <a href="vtb-main-active.html" class="nav-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>Главная</a>
+      <a href="#" class="nav-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M7 16l-4-4 4-4"/><path d="M17 8l4 4-4 4"/><line x1="3" y1="12" x2="21" y2="12"/></svg>Платежи</a>
+      <a href="#" class="nav-item active"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>Продукты</a>
+      <a href="#" class="nav-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>История</a>
+      <a href="#" class="nav-item" style="position:relative"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="nav-badge">6</span>Чат</a>
+    </div>
+  </nav>
+</div>
+
+<!-- MODALS -->
+<!-- Upgrade to Pro -->
+<div class="modal-overlay" id="modal-upgrade" onclick="if(event.target===this)closeModal('modal-upgrade')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Пай Про</div>
+    <div class="modal-sub">Откройте расширенные возможности карты ВТБ Пай.</div>
+    <div class="modal-pro-perks">
+      <div class="mp-perk">
+        <div class="mp-perk-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <div><div class="mp-perk-title">Лимит до 300 000 ₽</div><div class="mp-perk-sub">Вместо базовых 50 000 ₽</div></div>
+      </div>
+      <div class="mp-perk">
+        <div class="mp-perk-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M7 17l10-10M17 17V7H7"/></svg></div>
+        <div><div class="mp-perk-title">Переводы с карты</div><div class="mp-perk-sub">На любую карту · 43% годовых</div></div>
+      </div>
+      <div class="mp-perk">
+        <div class="mp-perk-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><div class="mp-perk-title">Приоритетная поддержка</div><div class="mp-perk-sub">Выделенная линия · ответ за 1 мин</div></div>
+      </div>
+      <div class="mp-perk">
+        <div class="mp-perk-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <div><div class="mp-perk-title">Кешбэк 5% мультибонусами</div><div class="mp-perk-sub">Выгодные предложения партнеров</div></div>
+      </div>
+    </div>
+    <div class="modal-btns">
+      <button class="modal-btn-primary purple" onclick="activatePro()">Подключить Пай Про — бесплатно</button>
+      <button class="modal-btn-secondary" onclick="closeModal('modal-upgrade')">Не сейчас</button>
+    </div>
+  </div>
+</div>
+
+<!-- Transfer (Pro only) -->
+<div class="modal-overlay" id="modal-transfer" onclick="if(event.target===this)closeModal('modal-transfer')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Перевод с карты Пай</div>
+    <div class="modal-sub">Средства будут переведены в счёт вашего лимита под 43% годовых.</div>
+    <div class="transfer-form">
+      <div>
+        <div class="tf-label">Номер карты получателя</div>
+        <input class="tf-input" type="text" placeholder="0000 0000 0000 0000" maxlength="19" oninput="formatCard(this)">
+      </div>
+      <div>
+        <div class="tf-label">Сумма перевода</div>
+        <input class="tf-input" type="number" placeholder="0" id="transfer-amount">
+      </div>
+    </div>
+    <div class="tf-note">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r=".5" fill="currentColor"/></svg>
+      Перевод списывается с лимита карты Пай под 43% годовых. Доступен только для Пай Про.
+    </div>
+    <div style="margin-top:16px" class="modal-btns">
+      <button class="modal-btn-primary" onclick="doTransfer()">Перевести</button>
+      <button class="modal-btn-secondary" onclick="closeModal('modal-transfer')">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<!-- Freeze -->
+<div class="modal-overlay" id="modal-freeze" onclick="if(event.target===this)closeModal('modal-freeze')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Заморозить карту?</div>
+    <div class="modal-sub">Все новые покупки в Пай будут заблокированы. Текущие Пайы продолжат работать в штатном режиме.</div>
+    <div class="modal-btns">
+      <button class="modal-btn-primary" style="background:#e53935" onclick="doFreeze()">Заморозить</button>
+      <button class="modal-btn-secondary" onclick="closeModal('modal-freeze')">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<!-- Locked action -->
+<div class="modal-overlay" id="modal-locked" onclick="if(event.target===this)closeModal('modal-locked')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Функция только для Про</div>
+    <div class="modal-sub">Переводы с карты Пай доступны только для тарифа <strong>Пай Про</strong>. Подключите за несколько секунд — это бесплатно.</div>
+    <div class="modal-btns">
+      <button class="modal-btn-primary purple" onclick="closeModal('modal-locked');openModal('modal-upgrade')">Подключить Пай Про</button>
+      <button class="modal-btn-secondary" onclick="closeModal('modal-locked')">Позже</button>
+    </div>
+  </div>
+</div>
+
+<div class="snackbar" id="snackbar"></div>
+
+<script>
+/* ── STATE ── */
+let isPro = false;
+const USED = 0;
+const LIMIT_BASE = 50000;
+const LIMIT_PRO  = 300000;
+const CASHBACK   = 0; // 5%
+
+const fmt = n => Math.round(n).toLocaleString('ru-RU') + '\u00a0₽';
+
+/* ── BUILD HTML ── */
+function buildContent() {
+  const limit = isPro ? LIMIT_PRO : LIMIT_BASE;
+  const available = limit - USED;
+  const pct = Math.round(USED / limit * 100);
+  const tier = isPro ? 'pro' : 'base';
+  const tierLabel = isPro ? 'Пай Про' : 'Пай';
+  const cb = isPro ? Math.round(USED * 0.07) : CASHBACK;
+
+  return `
+  <!-- Back -->
+
+  <!-- Card visual -->
+  <div class="card-visual ${tier} fu">
+    <div class="cv-top">
+      <div class="cv-tier ${tier}">
+        ${isPro ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' : ''}
+        ${tierLabel}
+      </div>
+    </div>
+
+    <div class="cv-mid">
+      <div class="cv-label">Доступный лимит</div>
+      <div class="cv-balance">${fmt(available)}</div>
+      <div class="cv-of">из ${fmt(limit)} · использовано ${fmt(USED)}</div>
+    </div>
+
+    <div class="cv-bottom">
+      <div class="cv-number">•••• •••• •••• 4821</div>
+      <!-- Chip SVG -->
+      <img class="split-img" src="https://h.vtb.ru/projects/dam/files/FAMILY_schet_399x408_umnaya_lenta_ib.png">
+    </div>
+  </div>
+
+  <!-- Limit bar -->
+  <div class="limit-bar-wrap fu">
+    <div class="lb-header">
+      <div class="lb-title">Использовано лимита</div>
+      <div class="lb-pct">${pct}%</div>
+    </div>
+    <div class="lb-track"><div class="lb-fill" style="width:${pct}%"></div></div>
+    <div class="lb-row">
+      <span class="lb-used">${fmt(USED)} потрачено</span>
+      <span>${fmt(available)} свободно</span>
+    </div>
+  </div>
+
+  <!-- Action chips -->
+  <div class="action-row fu">
+    <div class="action-chips">
+      <button class="action-chip" onclick="openModal('modal-transfer')${isPro ? '' : ";openModal('modal-locked');return false"}">
+        <div class="ac-ico-wrap">
+          <div class="ac-ico ${isPro ? 'blue' : 'gray'}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${isPro ? '#0054b3' : '#8a9ab5'}" stroke-width="2" stroke-linecap="round"><path d="M7 17l10-10M17 17V7H7"/></svg>
+          </div>
+          ${!isPro ? '<div class="lock-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>' : ''}
+        </div>
+        <span class="ac-label">Перевести</span>
+      </button>
+      <button class="action-chip" onclick="showSnack('📄 Выписка формируется...')">
+        <div class="ac-ico green">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00c853" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <span class="ac-label">Выписка</span>
+      </button>
+      <button class="action-chip" onclick="openModal('modal-freeze')">
+        <div class="ac-ico orange">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f57c00" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+        </div>
+        <span class="ac-label">Заморозить</span>
+      </button>
+      <button class="action-chip" onclick="copyRequisites()">
+        <div class="ac-ico blue">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0054b3" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </div>
+        <span class="ac-label">Реквизиты</span>
+      </button>
+    </div>
+  </div>
+
+  ${!isPro ? `
+  <!-- Upgrade banner -->
+  <div class="upgrade-banner fu" onclick="openModal('modal-upgrade')">
+    <div class="ub-ico">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    </div>
+    <div class="ub-txt">
+      <div class="ub-label">Доступно улучшение</div>
+      <div class="ub-title">Перейти на Пай Про</div>
+      <div class="ub-sub">Лимит 300 000 ₽ · переводы · кешбэк 5%</div>
+      <div class="ub-perks">
+        <div class="ub-perk">↑ Лимит × 3</div>
+        <div class="ub-perk">→ Переводы</div>
+        <div class="ub-perk">★ Кешбэк 5%</div>
+      </div>
+    </div>
+    <div class="ub-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></div>
+  </div>
+  ` : `
+  <!-- Pro active badge -->
+  <div style="background:linear-gradient(135deg,#1a0550,#5b21b6 50%,#7c3aed);border-radius:20px;padding:16px 20px;display:flex;align-items:center;gap:14px" class="fu">
+    <div style="width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    </div>
+    <div style="flex:1">
+      <div style="font-size:15px;font-weight:800;color:white;margin-bottom:2px">Пай Про активен</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.7)">Лимит 300 000 ₽ · переводы · кешбэк 5%</div>
+    </div>
+    <div style="background:rgba(255,255,255,.15);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700;color:white">Активен</div>
+  </div>
+  `}
+
+  <!-- Cashback -->
+  <div class="cashback-row fu">
+    <div class="cb-ico">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    </div>
+    <div class="cb-info">
+      <div class="cb-label">Начислено мультибонусов</div>
+      <div class="cb-val">${fmt(cb)}</div>
+      <div class="cb-sub">${isPro ? '5%' : '5%'} от покупок · 1 бонус = 1 ₽</div>
+    </div>
+    <div class="cb-pct">${isPro ? '5%' : '5%'}</div>
+  </div>
+
+  <!-- Где потратить лимит -->
+  <a href="vtb-partners.html" class="fu" style="
+    display:flex; align-items:center; gap:16px;
+    background:var(--white); border-radius:20px; padding:18px 20px;
+    text-decoration:none; cursor:pointer;
+    border:1.5px solid var(--gray-brd);
+    transition:border-color .18s, box-shadow .18s;
+    position:relative; overflow:hidden;
+  " onmouseover="this.style.borderColor='var(--blue)';this.style.boxShadow='0 4px 20px rgba(0,84,179,.1)'"
+     onmouseout="this.style.borderColor='var(--gray-brd)';this.style.boxShadow='none'">
+    <!-- blue accent bar -->
+    <div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(to bottom,#0054b3,#29b6f6);border-radius:4px 0 0 4px"></div>
+    <!-- icon -->
+    <div style="width:48px;height:48px;border-radius:14px;background:var(--blue-lite);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-left:4px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0054b3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+    </div>
+    <!-- text -->
+    <div style="flex:1">
+      <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:3px">Магазины-партнёры</div>
+      <div style="font-size:12px;color:var(--gray-txt);line-height:1.4">Выберите товар и оформите Пай у 100+ партнёров</div>
+      <!-- mini logos -->
+      <div style="display:flex;gap:5px;margin-top:8px;align-items:center">
+        <img src="https://avatars.mds.yandex.net/get-fintech/6146621/restore_off_ic/optimize" style="width:22px;height:22px;border-radius:6px;object-fit:contain;background:#f5f7fa" onerror="this.style.display='none'">
+        <img src="https://avatars.mds.yandex.net/get-fintech/6149116/LAMODA_icon/optimize" style="width:22px;height:22px;border-radius:6px;object-fit:contain;background:#f5f7fa" onerror="this.style.display='none'">
+        <img src="https://avatars.mds.yandex.net/get-fintech/6146621/sportmaster_icon.png/optimize" style="width:22px;height:22px;border-radius:6px;object-fit:contain;background:#f5f7fa" onerror="this.style.display='none'">
+        <img src="https://h.vtb.ru/projects/dam/files/1675098216_flowwow120x120xx.png" style="width:22px;height:22px;border-radius:6px;object-fit:contain;background:#f5f7fa" onerror="this.style.display='none'">
+        <span style="font-size:11px;color:var(--gray-txt);font-weight:600;margin-left:2px">+100</span>
+      </div>
+    </div>
+    <!-- arrow -->
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a9ab5" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+  </a>
+
+  <!-- Requisites -->
+  <div class="req-section fu">
+    <div class="sec-hdr"><div class="sec-title">Реквизиты и информация</div></div>
+    <div class="req-row">
+      <span class="req-label">Номер карты</span>
+      <span class="req-val">•••• 4821 <button class="copy-btn" onclick="copyText('0000 0000 0000 4821')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></span>
+    </div>
+    <div class="req-row">
+      <span class="req-label">Срок действия</span>
+      <span class="req-val">12/28</span>
+    </div>
+    <div class="req-row">
+      <span class="req-label">Тариф</span>
+      <span class="req-val">${isPro ? 'Пай Про' : 'Пай Базовый'}</span>
+    </div>
+    <div class="req-row">
+      <span class="req-label">Лимит</span>
+      <span class="req-val">${fmt(isPro ? LIMIT_PRO : LIMIT_BASE)}</span>
+    </div>
+    <div class="req-row">
+      <span class="req-label">Ставка (2+ мес.)</span>
+      <span class="req-val">43% годовых</span>
+    </div>
+    <div class="req-row">
+      <span class="req-label">Дата выдачи</span>
+      <span class="req-val">15 февраля 2025</span>
+    </div>
+  </div>
+  `;
+}
+
+/* ── RENDER ── */
+function render() {
+  const html = buildContent();
+  document.getElementById('d-center').innerHTML = html;
+  document.getElementById('m-center').innerHTML = html;
+}
+
+/* ── ACTIONS ── */
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+function activatePro() {
+  isPro = true;
+  closeModal('modal-upgrade');
+  render();
+  showSnack('⭐ Пай Про активирован!');
+}
+
+function doTransfer() {
+  const amt = document.getElementById('transfer-amount')?.value;
+  closeModal('modal-transfer');
+  showSnack(`✅ Перевод ${amt ? amt + '\u00a0₽' : ''} оформлен`);
+}
+
+function doFreeze() {
+  closeModal('modal-freeze');
+  showSnack('❄️ Карта заморожена');
+}
+
+function copyRequisites() {
+  document.getElementById('req-section-anchor')?.scrollIntoView({behavior:'smooth'});
+  showSnack('📋 Реквизиты скопированы');
+}
+
+function copyText(text) {
+  navigator.clipboard?.writeText(text).catch(()=>{});
+  showSnack('📋 Скопировано');
+}
+
+function formatCard(el) {
+  let v = el.value.replace(/\D/g,'').substring(0,16);
+  el.value = v.replace(/(.{4})/g,'$1 ').trim();
+}
+
+let snackTimer;
+function showSnack(msg) {
+  const el = document.getElementById('snackbar');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(snackTimer);
+  snackTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+/* ── MOBILE NAV ── */
+(function(){
+  const nav = document.getElementById('mob-nav');
+  const sc = document.getElementById('mob-scroll');
+  if(!nav||!sc) return;
+  let last=0,tick=false;
+  sc.addEventListener('scroll',()=>{
+    if(tick)return;tick=true;
+    requestAnimationFrame(()=>{
+      const y=sc.scrollTop;
+      if(y>last+5&&y>60)nav.classList.add('hidden');
+      else if(y<last-5)nav.classList.remove('hidden');
+      last=y;tick=false;
+    });
+  },{passive:true});
+})();
+
+document.querySelectorAll('.support-video').forEach(v=>v.addEventListener('error',()=>v.style.display='none'));
+
+render();
+</script>
+</body>
+</html>
