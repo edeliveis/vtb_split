@@ -1,35 +1,35 @@
 # vtb_split
 
-VTB Split prototype with frontend pages and FastAPI backend API.
+Прототип сервиса VTB Split с фронтенд-страницами и auth-микросервисом на FastAPI.
 
-## Local run
+## Локальный запуск
 
-1. Create and activate a virtual environment.
-2. Install dependencies:
+1. Создайте и активируйте виртуальное окружение.
+2. Установите зависимости:
    `pip install -r auth/requirements.txt`
-3. Start auth microservice:
+3. Запустите auth-микросервис:
    `uvicorn auth.app:app --host 0.0.0.0 --port 8000`
 
 ## API
 
-- `GET /api/status` - health endpoint.
-- `POST /api/send-code` - create or update SMS code for phone.
-- `POST /api/verify-code` - check SMS code and return user status.
+- `GET /api/status` - проверка доступности сервиса.
+- `POST /api/send-code` - создать или обновить SMS-код для номера.
+- `POST /api/verify-code` - проверить SMS-код и вернуть статус пользователя.
 
-## Nginx layout
+## Структура Nginx
 
-- Frontend static files are stored in `frontend/`.
-- Nginx config is stored in `nginx/nginx.conf`.
-- Requests to `/api/` are proxied from Nginx to FastAPI (`api:8000`).
+- Статические файлы фронтенда находятся в `frontend/`.
+- Конфиг Nginx находится в `nginx/nginx.conf`.
+- Запросы на `/api/` проксируются из Nginx в FastAPI (`api:8000`).
 
-## Docker compose
+## Docker Compose
 
-1. Copy `.env.example` to `.env` and set values.
-2. Start services:
+1. Скопируйте `.env.example` в `.env` и заполните значения.
+2. Запустите сервисы:
    `docker compose up -d --build`
-3. Open `http://localhost`.
+3. Откройте `http://localhost`.
 
-Services:
-- `nginx` - serves frontend and proxies `/api/`.
-- `api` - FastAPI auth microservice from `auth/app.py`.
-- `mysql` - database with bootstrap table from `mysql/init.sql`.
+Сервисы:
+- `nginx` - раздает фронтенд и проксирует `/api/`.
+- `api` - FastAPI auth-микросервис из `auth/app.py`.
+- `mysql` - база данных с инициализацией таблицы из `mysql/init.sql`.
